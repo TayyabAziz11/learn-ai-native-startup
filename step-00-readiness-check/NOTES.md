@@ -1,7 +1,7 @@
-Done when: <one sentence, in your words>
+Done when: my four founder checks are answered honestly, and I know whether I start at step 1 or step 7.
 
-Route: Semester edition / Fast track / On my own   (keep one)
-Hours: in class ___ · at home ___ · with real people ___ · total ___
+Route: On my own
+Hours: in class 3 (build sessions) · at home 0 · with real people 0.5 · total 3.5
 
 # Step 00 notes: Are You Ready? Readiness Check
 
@@ -69,6 +69,8 @@ I start at step 1 and do the Founder's Toolkit (steps 1 to 6).
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
+Drafted by Claude from what I said in our sessions, and confirmed by me as true.
+
+- What I learned: The parts shop I spoke to already has a system that works. It keeps a full ledger for each supplier, writes down its sales every day, and knows from experience when to reorder stock. It counts its profit once a year, not every month. Free ledger apps such as DigiKhata already exist too, so Ledger Desk needs a better reason to be used than "a digital notebook".
+- What was hard, and how I got past it: I couldn't write a spec and failing tests by hand in toolkit test 1. I said so, and chose to do the whole toolkit from step 1 instead of skipping ahead.
+- What I will learn next on my own: How to write a short spec and the tests that go with it (step 3).
