@@ -41,3 +41,7 @@ Input 4 loaded the skill in the first Sonnet run, but not in a Haiku run. Repeat
 | New: "the owner paid a supplier 5,000, make the entry" | Not loaded, right | not run |
 
 **Still open:** on Haiku, the smaller model, the skill misses when nobody says "notes". So I use this skill with Sonnet or a larger model, and test again before any product uses a smaller one.
+
+## Later tests
+
+A larger set that can be run again: [`../tests/README.md`](../tests/README.md). What changed in the skill: [`../CHANGELOG.md`](../CHANGELOG.md).

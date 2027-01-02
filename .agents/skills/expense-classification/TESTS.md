@@ -24,3 +24,7 @@ Inputs 1, 5 and 6 also loaded the skill on the smaller model, Haiku. On input 6 
 | A payment to a supplier, a day's sales, and a customer's credit | Not loaded, right |
 
 One request was unclear: the owner puts 20,000 of home savings into the shop. The skill loaded, and said that its rules don't cover money coming in. That was honest, but it may need a rule later.
+
+## Later tests
+
+A larger set that can be run again: [`../tests/README.md`](../tests/README.md). What changed in the skill: [`../CHANGELOG.md`](../CHANGELOG.md).

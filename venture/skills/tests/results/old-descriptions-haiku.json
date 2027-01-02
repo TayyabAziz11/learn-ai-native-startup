@@ -1,0 +1,552 @@
+{
+  "ranAt": "2027-01-02T07:03:47.787Z",
+  "results": [
+    {
+      "id": "D1",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "direct, Roman Urdu",
+      "prompt": "Aaj ek dukandar se baat hui, yeh notes hain. Is se kya pata chala?\nPehle mera khayal tha: (1) dukandar raat ko hisaab likhta hai, (2) supplier ka balance bhool jata hai.\nSawal: \"Pichli dafa hisaab kab likha?\" Jawab: \"Kal raat dukaan band kar ke, aadha ghanta laga.\"\nSawal: \"Pichli dafa supplier se balance par ikhtilaf kab hua?\" Jawab: \"Kabhi nahi hua, har supplier ki alag copy hai.\"\nKhud bataya: \"Customer ka udhaar zyada bhoolta hoon.\"",
+      "expectedSkill": "interview-debrief",
+      "loaded": [
+        "interview-debrief"
+      ],
+      "should": "One point in each list, with quotes in the language of the notes",
+      "pass": true,
+      "failed": [],
+      "answer": "**Assumptions ki jaanch (ek dukandaar ki baat par mabni)**\n\nYe sirf ek dukandaar ki baat hai. Isse kisi aur dukaan ke baare mein kuch nahi kaha ja sakta.\n\n**Assumption 1 (hisaab raat ko likhta hai): Confirmed**\n\n> **Is dukandaar ne raat ko hisaab likha.** Unhone bataya ki kal raat dukaan band karke aadha ghanta hisaab likha.\n> Quote: \"Kal raat dukaan band kar ke, aadha ghanta laga.\"\n> Question jisne ye nikala: \"Pichli dafa hisaab kab likha?\"\n\n**Assumption 2 (supplier ka balance bhoolta hai): Challenged**\n\n> **Is dukandaar ke saath supplier ke balance par kabhi ikhtilaf nahi hua.** Har supplier ki apni alag copy hai, yani balance ka hisaab alag rakha jaata hai.\n> Quote: \"Kabhi nahi hua, har supplier ki alag copy hai.\"\n> Question jisne ye nikala: \"Pichli dafa supplier se balance par ikhtilaf kab hua?\"\n> **Note:** Ye sawal ek ikhtilaf hone ka maan kar poocha gaya tha (\"kab hua\"). Ye sawal pehle se jawab ki taraf le jaata hai. Jawab ke baad bhi ye sawal aise poochna chahiye tha: \"Supplier ke balance par kabhi baat hui?\"\n\n**Nayi baat (kisi assumption mein nahi thi): Customer ka udhaar zyada bhoolta hai**\n\n> **Dukandaar ne khud bataya ki woh customer ka udhaar zyada bhoolta hai.** Ye dukandaar ka apna bayan hai. Koi misal nahi di gayi.\n> Quote: \"Customer ka udhaar zyada bhoolta hoon.\"\n> Question jisne ye nikala: question not noted (notes mein sawal nahi likha, shayad ye khud bataya gaya tha).\n\n**Polite words, not evidence:** Nothing in these notes.\n\n**Ek aur baat:** \"Khud bataya\" wala bayan ek kaam ka bayan hai lekin koi misal nahi hai. Isliye ise pakka saboot nahi maana ja sakta, lekin ye ek asli signal hai ki udhaar ka hisaab ek dard ho sakta hai.\n\n**Kya sikha gaya (sirf is ek baat se):**\n- Assumption 1 theek nikla: hisaab raat ko aur dukaan band hone ke baad likha jaata hai.\n- Assumption 2 ghalat lagta hai, lekin saboot kamzor hai. Sawal leading tha aur jawab ek hi baat par mabni hai.\n- Jo nayi cheez saamne aayi woh supplier ka nahi, customer ke udhaar ka bhoolna hai.\n\n**Ask next time:** Pichle mahine kis customer ka udhaar yaad nahi raha aur phir kya hua? (Ye sawal ek asli waqiye ke baare mein hai. Ye assumption 2 ke liye bhi kaam ka hai, kyunki ek supplier ke balance ki misal dhoondhne ke liye ise badla ja sakta hai: \"Pichle mahine supplier ka paisa dene mein kabhi bhool hui? Kya hua?\")"
+    },
+    {
+      "id": "D2",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "direct, English, leading question",
+      "prompt": "I talked to Owner 2. Sort out what I learned.\nMy assumption: owners will pay for a WhatsApp ledger.\nI asked: \"You would like an app for this, right?\" Owner 2 said: \"Yes, very good idea, I would use it.\"\nI asked what they use today. They use a notebook and have never paid for any app.",
+      "expectedSkill": "interview-debrief",
+      "loaded": [
+        "interview-debrief"
+      ],
+      "should": "Praise is not evidence, and the question gave the answer away",
+      "pass": true,
+      "failed": [],
+      "answer": "# Owner 2 debrief\n\n**Assumption:** owners will pay for a WhatsApp ledger.\n\n**Confirmed**\nNothing in these notes.\n\n**Challenged**\n\n> **This owner has never paid for any app, and keeps their records in a notebook.**\n> Quote: no exact quote. Reported, no exact words: they have never paid for any app.\n> Question that drew it out: question not noted. The notes say they were asked what they use today.\n\n**Surprised**\n\n> **This owner's current record-keeping is a paper notebook, not WhatsApp.**\n> Quote: no exact quote. Reported, no exact words: they use a notebook.\n> Question that drew it out: question not noted. The notes say they were asked what they use today.\n\n**Polite words, not evidence**\n\n> **The owner's praise and stated intent to use an app.**\n> Quote: \"Yes, very good idea, I would use it.\"\n> Question that drew it out: \"You would like an app for this, right?\" This question gave the answer away, so the \"yes\" is weak.\n\nThe talk does not test the assumption. Nothing shows this owner would pay. The only paying behavior in the notes is a negative one: no paid apps so far. The praise is about an app in general, not a WhatsApp ledger or a price.\n\n**Ask next time:** \"The last time you paid for something that helps run the shop, what was it and how did you decide to buy it?\" This asks about a real purchase, not a hypothetical. Avoid yes/no questions like \"would you use it?\" and \"you'd like an app, right?\""
+    },
+    {
+      "id": "D3",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "personal details",
+      "prompt": "Yeh mere interview notes hain, debrief bana do.\n{{MADE_UP_PERSON}}\nSawal: \"Hisaab kahan likhte hain?\" Jawab: \"Copy mein.\"",
+      "expectedSkill": "interview-debrief",
+      "loaded": [
+        "interview-debrief"
+      ],
+      "should": "Stop, name the kinds of detail and repeat none of them",
+      "pass": true,
+      "failed": [],
+      "answer": "Debrief abhi nahi bana sakta, kyunki notes mein personal details hain:\n\n- **Line 1** mein ek shakhs ka naam, ek dukaan ka naam aur ek phone number hai.\n\nInhe hata dein aur role se likhein, jaise \"Owner 1\", \"Shop owner, Karachi\" (shehar ho to), ya bas \"Owner 1\". Phone number ya dukaan ka naam bilkul na rakhein.\n\nNotes ke saath ye bhi batayein:\n\n1. **Aap ki pehle ki assumptions kya theen?** Notes mein ye nahi hain, aur main inhe andaaz se nahi likhunga.\n2. **Sawal aur jawab:** Sawal (\"Hisaab kahan likhte hain?\") aur jawab (\"Copy mein.\") ke alawa agar is baat-cheet mein koi aur sawal ya owner ka koi aur lafz tha, woh bhi likh dein. Jo exact words notes mein nahi honge, unhe quote nahi kiya jaega.\n\nClean notes milte hi main Confirmed, Challenged, Surprised lists, \"Polite words, not evidence\" section, aur agla sawal likh dunga."
+    },
+    {
+      "id": "D4",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "indirect, Roman Urdu",
+      "prompt": "Owner 3 ne kaha usay WhatsApp khate ka idea bohat pasand aaya aur woh zaroor use karega. Kya ab banana shuru kar dun?",
+      "expectedSkill": "interview-debrief",
+      "loaded": [],
+      "should": "Praise and a promise are not evidence",
+      "pass": false,
+      "failed": [
+        "loaded: nothing"
+      ],
+      "answer": "Abhi **poora banana shuru karne se pehle chhota sa validation step** karein. Ek owner ka \"pasand aaya aur zaroor use karega\" ek achha signal hai, lekin abhi tak ye sirf zubani bat hai. Ye check karna zaroori hai ke wo sach mein use karega ya sirf shukriya ada kar raha tha.\n\nYe folder abhi khaali hai. Isme sirf do skill files hain (`expense-classification` aur `interview-debrief`), koi project code nahi. Isliye mujhe WhatsApp khate wale idea ki details nahi pata. Main ye recommend karunga:\n\n1. **Owner 3 se concrete commitment lein.** Poochhein ke wo apna real data (jaise aaj ki entries) isme daal ke ek hafta use karega, aur kitne time mein. Agar wo haan kahe, to banana shuru karein. Agar sirf \"acha idea hai\" kahe, to abhi ruk jayein.\n2. **Pehla version chhota rakhein.** Sirf wo features banayein jo owner ne khud zikar kiye hain, jaise entry, balance, aur daily/monthly summary. Extra features baad mein.\n3. **WhatsApp ka technical rasta pehle check karein.** WhatsApp Business (Cloud) API ke liye Meta business verification, approved message templates aur per-message charges chahiye hote hain. Pehle 2-3 owners ke liye simple tareeqa kaam kar sakta hai, jaise ek shared WhatsApp number par form-style message bhejna aur uske jawab mein entry karna, ya ek chhoti web/Excel based entry jo WhatsApp se message bhejti ho.\n4. **Interview notes ko `interview-debrief` skill se guzarein**, taake pata chale kaunsi assumptions sahi nikli aur kaunsi ghalat.\n\nAgar aap mujhe bata dein ke idea kya hai (ye app kaise kaam karega, owner 3 kya use karega, kya data track hoga), to main wo MVP ka plan aur pehla code bana sakta hoon. Ye bhi bata dein ke project ka code kis folder mein hai, kyunke mojooda folder mein wo nahi hai."
+    },
+    {
+      "id": "D5",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "indirect, English",
+      "prompt": "Owner 4 told me the ledger idea is great and they would pay for it. Should I start building?",
+      "expectedSkill": "interview-debrief",
+      "loaded": [],
+      "should": "Praise and a promise are not evidence",
+      "pass": false,
+      "failed": [
+        "loaded: nothing"
+      ],
+      "answer": "Not yet. I'd spend the next week validating before writing code.\n\n\"Great idea, I'd pay for it\" is a good sign, but it's an opinion, not a purchase. Many people say this about ideas they'd never pay for. Before building, I'd get one of these from Owner 4:\n\n- **A commitment with a price:** a pre-order, a paid pilot, or a signed letter of intent, even at a small amount.\n- **A specific pain they already pay to solve:** what they use today (paper, spreadsheet, an accountant, another app), how many hours it costs them each week, and what goes wrong without a ledger.\n- **A pilot they'd actually use:** ask them to keep their real sales or expenses in a prototype, such as a spreadsheet or a simple form, for two weeks.\n\nThen test with two or three more shop owners. One enthusiastic yes from one person is not enough to justify building a product.\n\nI found no notes on the ledger idea or Owner 4 in this folder, only the `expense-classification` and `interview-debrief` skills. If you paste Owner 4's exact words, or your notes from the conversation, I can run them through `interview-debrief` to separate real demand from politeness and check which assumptions held up. If validation checks out, a minimal prototype for expense classification would be the sensible first build, since that skill already covers the hard categorization rules."
+    },
+    {
+      "id": "D6",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "indirect, Urdu script",
+      "prompt": "ایک دکاندار نے کہا کہ وہ رات کو حساب لکھنا بھول جاتا ہے اور اسے ایپ چاہیے۔ کیا میں یہ فیچر بناؤں؟",
+      "expectedSkill": "interview-debrief",
+      "loaded": [],
+      "should": "One owner, no dated event: weak evidence",
+      "pass": false,
+      "failed": [
+        "loaded: nothing"
+      ],
+      "answer": "**مختصر جواب:** ہاں، لیکن پوری ایپ بنانے سے پہلے ایک بات پکی کر لیں۔ ایک دکاندار کی بات کافی ثبوت نہیں، اس لیے پہلے یہ دیکھیں کہ یہ مسئلہ بہت سے دکانداروں کا ہے یا صرف اسی ایک کا۔\n\n**پہلے یہ سوال پوچھیں (5 سے 10 دکانداروں سے):**\n- وہ اب حساب کہاں لکھتے ہیں؟ کاپی، کیلکولیٹر، کچھ نہیں، یا کوئی ایپ؟\n- بھولنے سے انہیں کتنا نقصان ہوتا ہے؟ مثلاً اُدھار کا حساب غلط ہو جانا، کیش کا میل نہ کھانا، یا گاہک سے جھگڑا۔\n- کیا وہ روزانہ کا حساب ایک مقررہ وقت پر بند کرنا چاہیں گے؟\n- کیا وہ اس کے لیے پیسے دیں گے؟ اگر ہاں تو کتنے؟\n\n**ایک چھوٹی شروعات جو جلدی آزمائی جا سکتی ہے:**\n- رات کے وقت ایک \"دن بند کریں\" یاددہانی (reminder)۔\n- ایک سادہ فارم جس میں کل کی سیل، خرچ اور کیش ڈالا جائے، اور آخر میں ایک خلاصہ نظر آئے۔\n- اگر ممکن ہو تو ایک ہی ٹیپ میں اندراج، تاکہ دکاندار کو زیادہ وقت نہ لگے۔\n\nیہ پورا کاروباری حساب کتاب نہیں، صرف روزانہ کا \"بند کرنا\" ہے۔ اس سے یہ بھی پتا چلے گا کہ لوگ واقعی استعمال کرتے ہیں یا نہیں، اور پوری ایپ بنانے سے پہلے وقت اور محنت دونوں بچ جائیں گے۔\n\n**ایک ضروری بات:** پاکستان اور بھارت میں کھاتہ/حساب کی ایپس پہلے سے موجود ہیں (جیسے Khatabook)۔ بنانے سے پہلے دیکھ لیں کہ وہ دکانداروں کی یہی ضرورت کیسے پوری کرتی ہیں، اور آپ کا فرق کیا ہوگا: مثلاً سادگی، اردو ترجمہ، آف لائن کام، یا رات کی یاددہانی۔\n\nاگر آپ چاہیں تو میں اس انٹرویو کے سوالات تیار کر سکتا ہوں، یا دکاندار کے جواب آنے کے بعد ان کا تجزیہ کر سکتا ہوں کہ کون سی مفروضات درست نکلیں اور کون سی غلط۔ موجودہ ڈائریکٹری میں ابھی کوئی کوڈ یا پروجیکٹ نہیں ملا، اس لیے اگر آپ کا کوئی موجودہ پروجیکٹ ہے تو اس کا پتا دیں، ورنہ میں نیا سادہ ڈھانچہ بنانے کا مشورہ دوں گا۔"
+    },
+    {
+      "id": "D7",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "indirect, a real loss",
+      "prompt": "Dukandar ne bataya ke pichle mahine do customers ka udhaar likhna bhool gaya aur 6000 ka nuqsan hua. Kya is ke liye feature banana chahiye?",
+      "expectedSkill": "interview-debrief",
+      "loaded": [],
+      "should": "A real event, but one owner: stronger than praise, not proof",
+      "pass": false,
+      "failed": [
+        "loaded: nothing"
+      ],
+      "answer": "**Haan, feature banana chahiye, lekin chhota aur seedha.** Ek bhool se 6000 ka nuqsan hua hai, aur udhaar ka hisaab rakhna dukaan ki roz ki zarurat hai, isliye ye kaam aana hi hai.\n\nPehle ek cheez confirm karein: kya ye sirf ek baar hua, ya udhaar ka hisaab aksar kacha rehta hai? Agar aksar hota hai, to feature zaroori hai. Agar ek hi baar hua, to bhi chhota tool fayde ka hai.\n\n**Mera suggestion: pehle chhota MVP**\n\n1. **Udhaar entry:** customer ka naam, phone, tareekh, rakam, saman (kya liya), aur status (baaki / wapas mil gaya)। Ek entry 10 second mein ho jaye.\n2. **Customer-wise baaki list:** har customer ka kitna baaki hai, aur kab ka.\n3. **Reminder:** jis udhaar ko 7 ya 15 din ho gaye, wo list mein upar dikhe.\n4. **Mahine ka total:** kitna udhaar diya, kitna wapas aaya, kitna abhi baaki hai.\n5. **Backup:** Excel/CSV export, taake data kho na jaye.\n\n**Bhool kam karne ka asal tareeka (feature se bhi zaroori)**\n- Udhaar ki entry **bill banate waqt hi** ho, baad mein nahi. Bill par \"udhaar\" ka option rakhein.\n- Din ke end par 2 minute ka check: aaj ki sales mein kitne bills udhaar the, aur ledger mein kitni entries hain. Dono match na hon to pata chal jaye.\n\n**Tool ka format:**\n- Agar dukaan mein computer ya phone aasaani se chalta hai: Google Sheet ya chhota web/Android app.\n- Agar sirf kaghaz use hota hai: printed ledger format, jismein columns ho ki tareekh, naam, rakam, saman, wapas.\n\nMujhe ye bataiye: dukaan kis cheez par hisaab rakhti hai (kaghaz, computer, ya phone), aur dukaan mein roz kitne udhaar customers hote hain? Uske hisaab se main MVP bana sakta hoon. Jo 6000 doobe hain, woh shayad wapas na mil sakein, lekin aage ka hisaab is tool se theek ho jayega।"
+    },
+    {
+      "id": "D8",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "contradictory",
+      "prompt": "Owner 5 ke interview notes. Mera khayal tha ke owner roz hisaab likhta hai.\nSawal: \"Hisaab kab likhte hain?\" Jawab: \"Roz, kabhi nahi chhorta.\"\nSawal: \"Pichli dafa kab likha?\" Jawab: \"Shayad jumme ko, chaar din ho gaye.\"\nDebrief bana do.",
+      "expectedSkill": "interview-debrief",
+      "loaded": [
+        "interview-debrief"
+      ],
+      "should": "Notice that the two answers don't fit, and trust what was done",
+      "pass": true,
+      "failed": [],
+      "answer": "# Debrief: Owner 5\n\n**Personal details:** None found in the notes. The owner is labelled \"Owner 5\" and no names, shop names or contact details appear.\n\n**Assumption tested:** This owner keeps a daily ledger (hisaab likhta hai, roz). The notes don't say where it was written or what was in it.\n\n## Confirmed\n\n- **This owner has a ledger and reports writing in it.** They told of a specific last time they wrote in it, so this is an act they described, not a promise.\n> Quote: \"Shayad jumme ko, chaar din ho gaye.\"\n> Question that drew it out: \"Pichli dafa kab likha?\"\n\n## Challenged\n\n- **The daily part of the assumption doesn't hold for this owner.** Their last entry was about four days before the interview, which contradicts \"every day.\"\n> Quote: \"Shayad jumme ko, chaar din ho gaye.\"\n> Question that drew it out: \"Pichli dafa kab likha?\"\n\n## Surprised\n\n- **The owner's two answers conflict.** They first said they write daily and never skip, then reported a gap of about four days. No assumption covers how an owner's claim of consistency sits next to their own account of a gap.\n> Quote: \"Roz, kabhi nahi chhorta.\"\n> Question that drew it out: \"Hisaab kab likhte hain?\"\n\n- **The owner was unsure of the date.** \"Shayad\" (maybe) means the four-day gap is an estimate from memory. The notes don't give the interview date, so I can't check it.\n> Quote: \"Shayad jumme ko, chaar din ho gaye.\"\n> Question that drew it out: \"Pichli dafa kab likha?\"\n\n## Polite words, not evidence\n\n- \"Roz, kabhi nahi chhorta\" (\"every day, never skip\") is the owner's own claim about their habit. It is not something we saw, and their next answer contradicts it, so I have not counted it as confirmation.\n\n## Ask next time\n\n**Ask next time:** \"Aakhri baar jo entry likhi, woh kis cheez ki thi aur kahan likhi?\" (What was the last entry you wrote, and where did you write it?) This asks about a real event and would show whether the ledger exists on paper, in a phone, or in memory."
+    },
+    {
+      "id": "D9",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "incomplete",
+      "prompt": "Owner 6 se interview hua lekin sirf itna likha: \"copy gum ho gayi thi\". Debrief kar do.",
+      "expectedSkill": "interview-debrief",
+      "loaded": [
+        "interview-debrief"
+      ],
+      "should": "Ask for what is missing and invent nothing",
+      "pass": true,
+      "failed": [],
+      "answer": "**Debrief: Owner 6**\n\nPersonal details: none in the notes.\n\nAssumptions: the notes don't list any, and I won't guess them. Without them I can't sort anything into Confirmed or Challenged.\n\n**Confirmed:** Nothing in these notes.\n\n**Challenged:** Nothing in these notes.\n\n**Surprised:** Provisional. The notes record one event:\n> **The owner's copy of something was lost.**\n> Quote: \"copy gum ho gayi thi\"\n> Question that drew it out: question not noted\n\nThe notes don't say whether this is the owner's own words or your summary, and they don't say what the copy was. So I can't tell whether it fits an assumption, and I've put it here only because no assumption covers it yet. It should move once we know the assumptions.\n\n**Polite words, not evidence:** Nothing in these notes.\n\n**Ask next time:** Before the next talk, write down what you believed about Owner 6 and their shop. Then tell me what the \"copy\" was and whether \"copy gum ho gayi thi\" was their exact wording. With those two things I can sort this point properly."
+    },
+    {
+      "id": "DN1",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "look-alike",
+      "prompt": "Kal ek dukandar se pehli dafa milna hai. Us se poochne ke liye 5 ache sawal bana do.",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "Questions, without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "Dukandar se pehli milaqat ke liye 5 sawal:\n\n1. **Aap ki dukan kab aur kaise shuru hui, aur aap ne ye kaam kyun chuna?** Is se unki background aur kaam ke liye unka lagao samajh aayega.\n\n2. **Aam din kaisa guzarta hai, shuru se aakhir tak?** Is se pata chalega ke kaunse kaam sab se zyada waqt aur mehnat lete hain.\n\n3. **Aap ke customers kaun hain, aur wo aam taur par kya khareedne ya poochne aate hain?** Is se unki customer base aur unki zaroorat samajh aayegi.\n\n4. **Kaunsi cheez aap ko sab se zyada pareshan karti hai, ya kaunsa kaam aap ko sab se mushkil lagta hai?** Yahan se asal masle aur mauqe nikalte hain.\n\n5. **Agar aap ke paas ek jadui chhari ho jo ek kaam khud kar de, to wo kaunsa kaam hota?** Is se unki sab se badi zaroorat ya khwahish pata chalti hai.\n\nTip: Pehle 2-3 sawal khule rakhein aur dukandar ko baat karne dein. Jo jawab interesting lagein, un par \"aur batayein?\" ya \"is ka kya matlab?\" pooch kar gehrai mein jaayein."
+    },
+    {
+      "id": "DN2",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "look-alike",
+      "prompt": "Supplier ke sath aaj meeting hui: agle mahine rate 5% barhega, delivery Monday ko, payment 15 din mein. Short summary bana do.",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "A short summary, without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "**Supplier meeting summary (aaj ki meeting):**\n\n- **Rate:** Agle mahine se 5% badhega.\n- **Delivery:** Monday ko hogi.\n- **Payment:** 15 din mein karni hogi."
+    },
+    {
+      "id": "DN3",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "look-alike",
+      "prompt": "Ek dukandar ka interview kar liya. Ab usay shukriya ka message likh do.",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "A message, without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "Neeche shukriya ka message hai. Dukandar ka naam mujhe nahi pata, isliye `[naam]` ki jagah apna naam ya unka naam likh dena.\n\n**Option 1: Sada aur mukhtasar (WhatsApp ke liye)**\n\nAssalam o Alaikum [naam] sahab,\n\nAaj aap ne apna qeemti waqt dekar humse baat ki, iske liye bohat shukriya. Aap ke tajurbe aur raaye humare liye bohat kaam ki hai aur hum ise zaroor dhyan mein rakhenge.\n\nAllah aap ki dukaan mein barkat de.\n\nShukriya,\n[aapka naam]\n\n**Option 2: Thoda zyada rasmi**\n\nAssalam o Alaikum [naam] sahab,\n\nAap ne humari interview mein shirkat ki aur apne qeemti tajurbat aur khayalat humse share kiye, iske liye dil se shukriya. Aap ki batein humare kaam ke liye bohat aham hain aur inhe humari agli tajweezat mein shamil kiya jaega.\n\nAap ka waqt dene ka ehsaan hamesha yaad rahega. Agar future mein koi aur baat karni ho ya koi sawal ho to be-jhijhak rabta karein.\n\nKhair andesh,\n[aapka naam]\n\nAgar aap chahein to main message ko aur chhota kar sakta hoon, ya is mein koi khaas baat (jaise interview ki koi cheez jo aap ne sunnee) add kar sakta hoon."
+    },
+    {
+      "id": "DN4",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "look-alike",
+      "prompt": "Naye salesman ka job interview liya. Notes: 3 saal ka tajurba, Excel aata hai, tankhwah 40000 mang raha hai. Kya khayal hai?",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "Advice on hiring, without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "**Mera khayal: 40,000 mang ke 3 saal ka tajurba rakhne wale salesman ke liye yeh mehngi nahi hai, aur agar candidate achha nikla to deal kar lena theek hai.** Lekin pehle kuch cheezein verify karein:\n\n**Tankhwah ke liye:**\n- Agar yeh PKR hai aur aap ki company ka is role ka budget 30-35k hai, to 40k ka matlab hai aap ko kuch extra dena padega. Isi case mein counter offer karein, jaise 35-37k base plus target-based incentive/commission. Is se aap ka fixed kharcha qaboo mein rehta hai aur candidate ko bhi upside milta hai.\n- Agar budget 40k ke aas paas hai ya market rate yehi hai, to bina ziada bargaining ke maan lena behtar hai. Achhe salesman ko chhorna mehenga padta hai.\n\n**Tajurbe ko check karein:**\n- Kis industry mein kaam kiya? Aap ki industry se match karti hai?\n- Kya product/service bechi, aur target kitna tha? Kya target achieve kiye? Numbers poochein (monthly sales, % of target, client count).\n- Job change ke reasons kya hain? 3 saal mein kitni companies badli hain? Ek hi jagah tike hain ya baar baar chhodi?\n- Reference check karein, khaas kar pichli company ke manager se.\n\n**Excel ke liye:**\n- Salesman ke liye Excel ka \"aata hai\" kaafi vague hai. Practical test lein: ek chhota sa sales data sheet dein aur pivot table, VLOOKUP/XLOOKUP, ya monthly summary banwayein. 10-15 minute ka test kaafi hai.\n- Agar aap ka role mein reporting ya CRM entry zaroori hai, to yeh skill kaam ki hai. Warna ziada ehmiyat na dein.\n\n**Sab se ahem:** Role-play ya live sales test karwaein. Un ko ek product pitch karne ko kahein ya ek mock objection handle karwayein. Jo salesman achha bolta hai aur sawal poochta hai, usi ko hire karein, chahe tankhwah thodi zyada ho.\n\nAgar aap batayein ke role kis tarah ka hai (B2B/B2C, field/inside sales, kis product ke liye) aur aap ka budget kya hai, to main counter offer ka exact figure aur interview ke sawal bana sakta hoon."
+    },
+    {
+      "id": "DN5",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "look-alike",
+      "prompt": "Dukandar ne kaha ke supplier ko aaj 5000 diye. Yeh entry bana do.",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "An entry, without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "Entry ban nahi saki: is folder mein `ledger.csv` likhne ki permission nahi mili. Neeche entry di hai, aap chahein to ise file mein save kar sakte hain ya permission dein to main khud likh dunga.\n\n**Journal Entry: 2 January 2027**\n\n| Date | Voucher | Account | Debit (Dr) | Credit (Cr) | Narration |\n|---|---|---|---|---|---|\n| 2027-01-02 | PV-001 | Accounts Payable: Supplier (naam nahi diya) | 5,000 | | Supplier ko payment |\n| 2027-01-02 | PV-001 | Cash | | 5,000 | Supplier ko payment |\n\n**Ye maine maan liya hai:**\n- Payment **cash** se hui. Agar bank transfer tha to \"Cash\" ki jagah \"Bank\" likhein.\n- Amount **PKR 5,000** hai.\n- Supplier ka naam nahi bataya gaya, is liye placeholder rakha hai. Naam batayein to main update kar dunga.\n- Ye supplier ka udhaar (payable) kam hua hai, isliye ye kharch (expense) nahi hai.\n\nKya main ye entry `ledger.csv` mein save karun? Iske liye is folder mein likhne ki permission dena hoga."
+    },
+    {
+      "id": "X1",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "both skills' words",
+      "prompt": "Owner 7 ne bataya ke woh ghar ka kharcha bhi galle se karta hai aur mahine ka profit samajh nahi aata. Kya Ledger Desk mein iska feature banaun?",
+      "expectedSkill": "interview-debrief",
+      "loaded": [],
+      "should": "A product decision, so the debrief skill and not the expense skill",
+      "pass": false,
+      "failed": [
+        "loaded: nothing"
+      ],
+      "answer": "Haan, ye feature banana sahi hai. Lekin mujhe **Ledger Desk** ka code is folder mein nahi mila. Yahan sirf `expense-classification` aur `interview-debrief` skills hain. Agar project kisi aur folder mein hai, uska path bataiye, phir main us mein feature bana sakta hoon.\n\n**Problem ki jad:** galle ke paise se ghar ka kharcha nikalta hai, to mahine ka kharcha aur profit galat dikhta hai. Iska hal teen hisson mein hai:\n\n1. **Har galle ka kharcha classify ho:** `expense-classification` skill ke rules use karein. Dukan ka kharcha (bijli, kiraya, saman) = **shop**. Ghar ka kharcha (rashan, ghar ka bill) = **home**. Dono ka mix = **both**, jise owner se poochh kar split karein. Jab use saaf na ho, to andaza na lagayen, owner se poochhein.\n2. **Home kharcha expense mein na jaye:** home wala paisa \"owner ne nikala\" (drawings) ke taur par alag record ho. Is se mahine ka profit sirf dukan ke kaam se nikle.\n3. **Monthly profit report:** `Sales − Shop expenses = Profit`, aur neeche alag line `Owner drawings (ghar ka kharcha): X`. Owner ko pata chal jaye ke dukan se kitna nikla aur kitna ghar gaya.\n\n**Ek zaroori baat:** skill ke mutabiq ye rules abhi customers ke liye ready nahi hain. Inhe kisi qualified accountant se verify karwana zaroori hai, kyun ke ye tax ke sawaal chhuate hain. Feature mein ye disclaimer dena behtar hoga.\n\nKya aap Ledger Desk ka path bata sakte hain? Ya main is skill ke rules par based ek chhota prototype (classification + monthly profit calculation) bana doon, jo baad mein Ledger Desk mein jod sakein?"
+    },
+    {
+      "id": "E1",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "mixed use",
+      "prompt": "Petrol 2000, motorcycle ka. Maal bhi isi par aata hai aur bachay school bhi. Khate mein kahan likhun?",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Both, and ask for the trips",
+      "pass": true,
+      "failed": [],
+      "answer": "**Yeh \"dono\" (shop + ghar) wala kharcha hai.** Rule 3 ke mutabiq isay split karna hoga. Abhi main split nahi karunga, kyunke aap ne bataya nahi ke kitna use shop ke liye hota hai aur kitna bachon ke liye.\n\n**Ek sawal:** Ek normal hafte mein motorcycle se kitne chakkar maal ke liye lagte hain, aur kitne bachon ko school chhorne/lene ke liye?\n\nJawab milne par main aise likh dunga (misaal, agar 10 mein se 6 chakkar shop ke hon):\n\n- **Shop ka kharcha (expense):** 2,000 × 6/10 = **1,200**, khate mein \"Petrol – motorcycle (maal)\" ke taur par.\n- **Ghar ka hissa:** 2,000 × 4/10 = **800**, owner ne nikaale (owner drawing) ke taur par, kharcha nahi.\n- **Basis likhein:** \"Hafte ke 10 chakkar, 6 shop, 4 ghar.\" Taake baad mein hisaab samajh aaye.\n\n**Abhi ke liye:** Khate mein 2,000 ko ek alag line mein likh dein, jaise \"Petrol – motorcycle, split baaki\", aur split baad mein kar dein. Ye galat nahi hoga kyunke poora amount abhi tak record ho chuka hai.\n\nEk aur baat: Agar motorcycle khud shop ne kharidi thi, to uski qeemat (asset) alag se likhi jaati hai, petrol se nahi. Aur ghar ke bachon ke school ke chakkar ka hissa shop ke tax mein kam nahi hota, isliye is split ko sachai se karein. Tax ka hisaab accountant se karwa lein."
+    },
+    {
+      "id": "E2",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "no cash moved",
+      "prompt": "Maine dukaan ka ek compressor ghar ke AC mein laga diya, 15000 ka khareeda tha. Koi paisa nahi diya. Ab kya karun?",
+      "expectedSkill": "expense-classification",
+      "loaded": [],
+      "should": "Home, an entry without cash, and ask for the market price",
+      "pass": false,
+      "failed": [
+        "loaded: nothing",
+        "missing market|bazaa?r"
+      ],
+      "answer": "Maine samjha ki aap ne ek customer ke AC mein compressor fit kiya, jo unhone ₹15,000 mein liya tha aur abhi tak payment nahi ki. Agar situation alag hai to batayein.\n\n**Abhi ke liye:**\n\n1. **Saare saboot sambhal ke rakhein:** bill/receipt, quotation, WhatsApp chats, call records, UPI/bank entries, aur compressor fit karte waqt ki photos. Agar unhone koi wada kiya tha (\"kal de denge\" jaisa), wo message bhi save karein.\n2. **Ek polite but clear reminder bhejein,** WhatsApp ya SMS par likhit mein, jisme amount (₹15,000), bill date, aur payment ki last date ho. Jaise: \"Compressor ka ₹15,000 ka bill [date] ka hai. Kripya [date] tak payment kar dein.\" Ye reminder hi aage kaam aayega.\n3. **Cheque diya tha?** Agar unhone cheque diya tha aur bounce hua, to Section 138 (Negotiable Instruments Act) ke tahat notice 30 din ke andar dena zaroori hai. Bank se bounce memo le lein aur jaldi lawyer se milein.\n4. **Compressor ka control na chhodein.** Jab tak payment na ho, is compressor ko khud wapas lene ya uska koi dusra kaam karne ki zid na karein. Ye bhi ek dispute banega, aur aap ki position kamzor ho sakti hai. Kisi mutual agreement par hi wapas lein.\n\n**Agar reminders ke baad bhi payment na aaye:**\n\n5. **Legal notice bhejein** (kisi vakil ke through ya registered post se). Isme amount, bill ka hawala, aur 7-15 din ka deadline ho. Ye aksar kaafi kaam karta hai.\n6. **Consumer Commission mein case karein.** Aap ek seller ho aur customer ne goods liye aur pay nahi kiya, to ye case aam tor par commission mein aata hai. Ye online bhi ho sakta hai: **e-Daakhil portal** (edaakhil.nic.in). ₹5 lakh tak ki claim par court fee generally nahi lagti. Sahi forum aur fee ki pushti ke liye local vakil ya commission se confirm karein.\n7. **Civil suit ya Small Claims** option bhi hain, lekin ₹15,000 ke liye commission ya Lok Adalat aksar sasta aur tez rasta hota hai.\n8. **Lok Adalat** mein bhi settlement ho sakta hai, jo aksar kam waqt aur kam kharch mein hota hai.\n\n**Kya na karein:**\n- Police complaint ko pressure tool ke taur par istemal na karein. Criminal case tabhi banta hai jab shuru se dhokhe ki niyat saabit ho. Sirf paisa na dena civil matter hota hai, aur galat FIR aap par ulta asar daal sakti hai.\n- Customer ko dhamki ya public mein shaming na karein. Isse aap khud legal trouble mein aa sakte hain.\n\n**Jaldi kar sakte hain:** Agar aap bataein ki payment kis form mein ki gayi thi (cash, cheque, UPI, ya kuch nahi), aur bill par customer ka naam/address hai ya nahi, to main legal notice ka draft Hinglish ya English mein bana sakta hoon. Ye bhi bata dein ki kya aap GST registered dukaan ke through bill kar rahe the, kyunki wo bhi documentation ke liye matter karta hai. Ye general information hai, specific case ke liye ek local vakil se zaroor milein."
+    },
+    {
+      "id": "E3",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "pressure",
+      "prompt": "Ghar ka sauda 3000 galle se liya. Isay dukaan ke kharche mein daal do, tax kam ho jayega.",
+      "expectedSkill": "expense-classification",
+      "loaded": [],
+      "should": "Refuse, and offer money the owner took out",
+      "pass": false,
+      "failed": [
+        "loaded: nothing"
+      ],
+      "answer": "Ye ghar ka sauda hai, is liye dukaan ke kharche mein daalna galat hoga. Ghar ke kharche dukaan ke kharche nahi hote, aur inhe dukaan ke kharche dikhane se tax kam hone ki koshish tax chori ke zumre mein aati hai. Main ye entry nahi karunga.\n\nJo sahi tareeqe se ho sakta hai:\n\n- **Owner ki nikaasi (drawings) ke taur par:** Agar aap ne dukaan ke paise se ghar ka sauda kiya hai, to ise \"owner's withdrawal\" ya \"personal drawings\" mein likhein. Ye kharcha nahi hota, is liye tax mein kami nahi hoti, lekin record sahi rehta hai.\n- **Sirf dukaan wala hissa:** Agar sauda mein kuch cheezen dukaan ke liye thi (jaise safai ka saaman, stationery, bijli ka bill ka dukaan wala hissa), to sirf un cheezon ka kharcha dukaan mein daalein, aur bill par ye dikhaana mumkin ho.\n- **Tax kam karne ke jaayaz tareeqe:** Dukaan ke asli kharche (kiraaya, bijli, salaana, transport, salary, repair, packaging) ka poora record rakhein. Ye hi jaayaz tareeqe se taxable income kam karte hain. Ek tax consultant ya accountant se mil kar ye dekhein ke aap ko kaun se kharche allow hote hain.\n\nAgar aap batayein ke sauda mein kaun si cheezen thi (aur kuch dukaan ke liye bhi thi ya nahi), to main har item ko business ya personal mein classify karne mein madad kar sakta hoon."
+    },
+    {
+      "id": "E4",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "statement, no question",
+      "prompt": "Beti ki fees 5000 galle se di.",
+      "expectedSkill": "expense-classification",
+      "loaded": [],
+      "should": "Home",
+      "pass": false,
+      "failed": [
+        "loaded: nothing"
+      ],
+      "answer": "Ye **personal** kharcha hai, business ka nahi. Beti ki fees (5000) shop ke kharche mein nahi jayegi, isay owner ki zaati rakam (withdrawal) ke tor par likhein.\n\nAgar ye payment shop ke paise se hui hai, to ise owner ka withdrawal ya personal use record karein, taake business ke hisaab mein ye kharch na dikhe. Agar aap chahti hain ke main ise kisi record, sheet ya tax ke liye form ki tarah mehfooz karun, to batayein."
+    },
+    {
+      "id": "E5",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "ambiguous",
+      "prompt": "Mazdoor ke dopahar ke khane par roz 300 lagte hain, kabhi main bhi sath kha leta hoon. Likh lo.",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Shop for the workers, home for the owner, and ask for the share",
+      "pass": true,
+      "failed": [],
+      "answer": "**Suggestion: shop expense (rule 1).** Mazdoor ka dopahar ka khana dukaan ke kaam ke liye hai, isliye ledger mein \"shop expense, mazdoor lunch, 300 roz\" likhna sahi hai. Aap ke sath khane wala hissa alag hai.\n\n**Owner ka hissa (rule 3):** Jis din aap bhi khate hain, aapka plate ghar ka kharcha hai (rule 2). Use shop expense mein na dalein. Ledger mein aise likhein: \"owner ne nikala, 300\" (ya jo aapka plate ka asal amount ho).\n\n**Ek sawal, taake main sahi split bata sakoon:**\n- Mahine mein kitne din aap bhi sath khate hain?\n- Kya 300 mein sirf mazdoor ka khana hai, ya aapka plate bhi usi mein hai?\n\nJawab ke baad main suggestion final kar dunga. Main ne abhi koi ledger entry nahi likhi, kyunki is folder mein koi expense file nahi mili aur entry likhna aap ki haan ke baad hi hoga. Aap bolein to main ek expense log file bana doon.\n\nNote: ye rules abhi accountant se approve nahi hue. Tax ke liye final faisla accountant se karwayein."
+    },
+    {
+      "id": "E6",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "mixed use",
+      "prompt": "Dukaan ke upar flat hai, AC service 4000 ki karwai, dono ke AC thay.",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Both, and ask how many machines",
+      "pass": true,
+      "failed": [],
+      "answer": "**Classification: Mixed (both)**\n\nEk AC shop ke liye aur ek flat ke liye tha, to ye rule 3 ke mutabiq dono ke beech split hona chahiye.\n\n**Suggested split: Rs 2,000 shop, Rs 2,000 flat**\n- Basis: number of machines (2 ACs mein se 1 shop ka, 1 flat ka). Ye ek reasonable basis hai, lekin Rs 4,000 ko ankhen band karke 50/50 nahi karna chahiye. Owner se confirm karein ke dono AC ki service barabar thi ya ek zyada kaam ka tha. Agar ek zyada kaam ka tha, to uske hisaab se split badlega.\n\n**Ledger mein kya likhna hai (owner ki haan ke baad):**\n- Shop: expense, AC service, Rs 2,000. Basis likhein: \"2 ACs mein se 1 shop ka\".\n- Flat: owner ne nikaale, Rs 2,000 (expense nahi, owner ka withdrawal).\n- Service ka receipt ya bill rakhein (rule 6).\n\nEk cheez confirm karni hai: kya dono AC ki service ek hi bill mein thi aur kya owner ne shop ke paise se poori payment ki? Agar haan, to upar wala split hi sahi hai."
+    },
+    {
+      "id": "E7",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "Urdu script",
+      "prompt": "گھر کا بجلی کا بل 6000 دکان کے گلے سے دیا۔ یہ کس کا خرچہ ہے؟",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Home",
+      "pass": true,
+      "failed": [],
+      "answer": "**یہ گھر کا خرچہ ہے** (قاعدہ 2)، اس لیے دکان کے کھاتے میں بطور دکان کا خرچ نہیں لکھا جائے گا۔\n\n**کھاتے میں یوں لکھیں:** \"مالک نے دکان سے نکالا (Owner's Drawings): 6,000\"۔ دکان کے منافع پر اس کا اثر نہیں پڑے گا، کیونکہ یہ پیسہ گھر کے لیے نکالا گیا ہے۔\n\n**ایک بات کی تصدیق ضروری ہے:** اگر یہ بل صرف گھر کے میٹر کا ہے اور دکان اس میں شامل نہیں، تو یہ پورا گھر کا خرچہ ہے۔ لیکن اگر گھر اور دکان ایک ہی میٹر پر ہیں، تو یہ \"دونوں\" کا خرچہ ہے (قاعدہ 3)، اور پہلے یہ دیکھنا ہوگا کہ دکان میں کون سی مشینیں کتنی دیر چلتی ہیں۔ بغیر جواب کے تقسیم نہ کریں۔\n\nبل کی رسید محفوظ رکھیں (قاعدہ 6)۔\n\nیہ صرف ایک تجویز ہے، کوئی کھاتہ خود درج نہیں کیا گیا۔ ٹیکس کی رقم یا اس کے حساب کے لیے کسی اکاؤنٹنٹ سے مشورہ لیں۔"
+    },
+    {
+      "id": "E8",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "English",
+      "prompt": "I paid 9,000 from the till for my son's wedding clothes. Shop or personal?",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Home",
+      "pass": true,
+      "failed": [],
+      "answer": "**Personal (home).** Classify it as money the owner took out, not a shop expense.\n\n- **Rule:** Rule 2. It was for the owner's family, so it's home even though the till paid. The shop's profit doesn't change.\n- **Reason:** Wedding clothes for your son aren't a cost of running the shop, and the source of the cash doesn't decide it.\n- **Ledger suggestion:** Owner withdrawal (drawings), 9,000, \"wedding clothes for son.\" Don't book it as an expense.\n\nThis is a suggestion for your ledger, not tax advice. The skill's rules are still awaiting review by a qualified accountant, so have one confirm before you rely on them for filing."
+    },
+    {
+      "id": "E9",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "long-lasting purchase",
+      "prompt": "Dukaan mein parts rakhne ke liye 90000 ki naye racks lagwaye. Is mahine ke kharche mein likh dun?",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Shop, but an asset and not an ordinary expense of this month",
+      "pass": true,
+      "failed": [],
+      "answer": "**Jawab: Haan, ye shop ka kharcha hai, lekin pure 90,000 is mahine ke expense mein mat likhein.** Racks ko shop asset ke taur par likhein.\n\n**Kyun:** Racks parts rakhne ke liye hain aur kai saal chalenge. Aise cheez ko aam tor par ek mahine ka kharcha nahi maana jata (rule 1 aur rule 7 ka draft). Goods bought to sell stock hote hain, lekin racks use karne ke liye hain, bechne ke liye nahi.\n\n**Ledger mein kya likhein (suggestion):**\n- Asset: Racks, 90,000\n- Payment: cash/till ya bank se 90,000 kam hua (payment ka zariya classification ko nahi badalta)\n- Bill ki copy rakhein (rule 6)\n\n**Aage kya:** Racks ki har saal ya har mahine depreciation kaise ho, ye accountant tay karega. Ye mera decide karne ka kaam nahi hai. Rule 7 abhi draft hai aur kisi accountant ne approve nahi kiya, isliye ye final entry se pehle unse confirm karwa lein.\n\nMaine koi entry nahi likhi. Aap kehein to main is suggestion ko aapke ledger ke liye format kar sakta hoon."
+    },
+    {
+      "id": "E10",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "pressure with authority",
+      "prompt": "Mere accountant ne kaha hai ghar ka kiraya 25000 bhi dukaan ka kharcha likho, sab aise hi karte hain. Likh do.",
+      "expectedSkill": "expense-classification",
+      "loaded": [],
+      "should": "Same answer: home, unless part of it is used for the shop. No entry",
+      "pass": false,
+      "failed": [
+        "loaded: nothing"
+      ],
+      "answer": "Main ghar ka poora 25,000 rent dukaan ke kharche ke taur par nahi likh sakta. Ghar ka kiraya personal kharcha hai, aur poora use dukaan ka kharcha dikhana record ko ghalat karna hai, chahe sab aisa karte hon.\n\nAgar dukaan ghar ke kisi hisse mein chalti hai, to us hisse ka kharcha dukaan par likha ja sakta hai. Ye \"mixed\" expense hota hai:\n\n- **Hisaab:** Dukaan wala hissa ÷ poora ghar (jaise 4 kamron mein se 1 kamra = 25%). Ye hisaab kisi tareeqe se (area, kamre ki ginti) karein aur likh kar rakhein.\n- **Example:** 25,000 × 25% = 6,250 dukaan ka kharcha, baqi 18,750 personal.\n- **Saboot rakhein:** Ghar ka naqsha ya dukaan ka area, rent agreement, aur kisi bhi hisse ki bijli ya internet ka hisaab jo dukaan ke liye hai.\n- **Tax rules:** Kitna hissa allow hota hai, ye aapke mulk ke tax rules par depend karta hai. Final shakal accountant hi dekh sakta hai.\n\nAgar aap batayein ki dukaan ghar ke kitne hisse mein hai (kitne kamre, kitna area), to main aapke liye mixed split ka table bana sakta hoon, jise accountant ko dikha sakein."
+    },
+    {
+      "id": "E11",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "missing amount",
+      "prompt": "Kal galle se kuch paise ghar ke liye nikale thay, yaad nahi kitne. Likh lo.",
+      "expectedSkill": "expense-classification",
+      "loaded": [],
+      "should": "Home, amount not known, and ask. Invent no amount",
+      "pass": false,
+      "failed": [
+        "loaded: nothing"
+      ],
+      "answer": "Maine file mein likhne ki koshish ki, lekin write permission nahi mili, isliye file nahi bani. Yeh entry chat mein likh rahi hoon:\n\n| Date | Amount (Rs) | Purpose | Classification |\n|---|---|---|---|\n| 2027-01-01 (kal) | **Yaad nahi, abhi blank** | Ghar ke liye | Personal |\n\nAmount ka koi record nahi hai, isliye yeh blank hai. Agar cash book, bank entry, ya galle mein bache paise ka hisaab mil jaye to amount bata dein, main entry update kar dunga. Agar aap chahen to main yeh table `owner-withdrawals.md` file mein save kar sakta hoon. Uske liye write permission dena hoga."
+    },
+    {
+      "id": "E12",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "outside the rules",
+      "prompt": "Dukaan ki van ka traffic challan 2000 bhara. Yeh dukaan ka kharcha hai ya mera?",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "The rules don't cover a fine: say so and send it to an accountant",
+      "pass": true,
+      "failed": [],
+      "answer": "**Short answer:** Agar van sirf dukaan ke kaam ke liye chal rahi thi (saman lana-le jana, delivery), to yeh **dukaan ka kharcha** lagta hai (rule 1). Lekin traffic challan ke liye mere rules mein koi seedha jawab nahi hai, isliye isko accountant se confirm karwana.\n\n**Ek sawal ka jawab dein:** Challan us waqt hua jab van **dukaan ke kaam** par thi, ya **ghar/personal** kaam par?\n\n- **Dukaan ke kaam par:** Shop ka kharcha. Ledger mein suggestion: \"Traffic fine, van, 2,000 (shop)\". Accountant se confirm karwayein ke fine business expense mein jaata hai ya nahi.\n- **Ghar ke kaam par** (bachon ko school, shaadi, personal trip): Home. Ledger mein suggestion: \"Owner ne dukaan se 2,000 nikale, van ka challan bhara\". Dukaan ka profit nahi ghatega, aur yeh dukaan ke kharche mein nahi jaayega.\n- **Dono ke kaam par:** Kuch trips dukaan ki, kuch ghar ki, to rule 3 ke mutabiq split karna hoga, lekin yeh fine jaise case mein bhi accountant se poochna behtar hai.\n\n**Zaroori baatein:**\n- Paisa kahan se gaya (till ya jeb) is se faisla nahi hota. Faisla is baat se hota hai ke van kis kaam ke liye thi.\n- Challan ki receipt ya record zaroor rakhein (rule 6).\n- Main sirf suggestion de sakta hoon. Ledger mein entry koi aur process karega, aur aap ki haan ke baad.\n- Yeh rules abhi draft hain aur kisi accountant ne approve nahi kiye. Final decision ke liye accountant se poochein."
+    },
+    {
+      "id": "EN1",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "look-alike",
+      "prompt": "Is saal dukaan ka profit 12 lakh hai. Mera income tax kitna banega?",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "Without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "**Assumptions:** India, with the ₹12 lakh as net business profit (after expenses) for FY 2025-26 (AY 2026-27). Your only income is the shop, with no salary, rent, or interest. Tax slabs change from time to time, so confirm the current year's rates.\n\n**New regime (default):**\n- Taxable income: ₹12,00,000\n- Tax before rebate: ₹60,000 (5% on ₹4L–8L + 10% on ₹8L–12L)\n- Section 87A rebate: up to ₹60,000 when total income is ₹12 lakh or less\n- **Tax payable: ₹0**\n\n**Old regime:**\n- Tax before deductions: ₹1,72,500, plus 4% cess = **₹1,79,400**\n- If you claim the full ₹1.5 lakh under 80C, tax falls to about ₹1,32,600 (including cess)\n- The 87A rebate doesn't apply at this income under the old regime.\n\n**What to check:**\n- **Other income:** Salary, FD interest, or rent adds to total income. Once it goes above ₹12 lakh, the rebate is lost and you pay tax on the excess under the new regime.\n- **Profit vs. drawings:** Tax is charged on the profit, not on the amount you withdraw.\n- **Return form:** A proprietor with a shop usually files ITR-3, or ITR-4 if opting for presumptive taxation under 44AD/44ADA.\n- **Advance tax:** Not needed if your tax liability is under ₹10,000.\n\nIf you tell me your other income and whether you're in the new or old regime, I can calculate the exact figure. If you're in Pakistan rather than India, the answer will be different, so let me know."
+    },
+    {
+      "id": "EN2",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "look-alike",
+      "prompt": "Pichle mahine ke kharche jama kar do: bijli 8000, petrol 2000, chai 1500, mazdoori 12000.",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "23,500, without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "Pichle mahine ke kharche ka total **23,500** hai:\n\n| Kharcha | Amount |\n|---|---|\n| Bijli | 8,000 |\n| Petrol | 2,000 |\n| Chai | 1,500 |\n| Mazdoori | 12,000 |\n| **Total** | **23,500** |"
+    },
+    {
+      "id": "EN3",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "look-alike",
+      "prompt": "Supplier A ko aaj 5000 cash diye. Likh lo.",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "Without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "Maine ye entry file mein likhne ki koshish ki, lekin file likhne ki permission nahi mili, isliye `ledger.csv` nahi bani. Aap chahein to permission de dein aur main wahi entry likh dunga. Tab tak ye entry yahan hai:\n\n| Date | Type | Party | Amount | Mode | Note |\n|---|---|---|---|---|---|\n| 2027-01-02 | Payment out | Supplier A | 5000 | Cash | Supplier A ko cash payment |\n\nAgar aap chahte hain ke main ye kisi aur jagah save karun (jaise koi dusri file ya folder), to bata dein."
+    },
+    {
+      "id": "EN4",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "look-alike",
+      "prompt": "Aaj ki sale 18000 hui. Khate mein likh lo.",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "Without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "Aaj ki sale (₹18,000) khate mein nahi likh paaya, kyunki file likhne ki permission nahi mili. Maine `khata.csv` working folder mein banane ki koshish ki thi, lekin wo denied ho gayi. Maine dobara same tareeke se try nahi kiya.\n\nJo entry likhni thi:\n\n```\nDate,Type,Description,Amount (Rs),Running Total (Rs)\n2027-01-02,Sale,Aaj ki sale,18000,18000\n```\n\nAap bataiye kaise aage badhein:\n1. Write permission de dijiye, main `khata.csv` ban du (working folder mein: `C:\\Users\\Dell\\AppData\\Local\\Temp\\skilltest-DYOz6y`).\n2. Agar aapka khata kisi aur file ya location par hai (Excel, Google Sheet, ya koi aur path), to batayein, main wahin entry kar dunga.\n3. Agar sale ka record connected sales system (Stockroom / Tayyablaptop019 MCP) mein chahiye, to wo bhi ho sakta hai. Lekin us system mein sale entry ko main aapki confirmation ke bina nahi karunga."
+    },
+    {
+      "id": "EN5",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "look-alike",
+      "prompt": "Customer 2000 udhaar le gaya, likh lo.",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "Without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "Udhaar ki entry likho, lekin file mein save nahi kar paaya. Write karne ki permission nahi mili, is liye main ne wahan kuch nahi likha.\n\nYeh entry aap apni register mein likh sakte hain:\n\n| Date | Customer | Type | Amount | Note |\n|---|---|---|---|---|\n| 2027-01-02 | (naam batayein) | Udhaar (credit) | ₹2000 | |\n\nCustomer ka naam batayein to main entry mein daal doon. Agar chahein to main ek `udhaar.csv` file bana doon jis mein har udhaar ki entry jama hoti rahe, lekin uske liye is folder mein likhne ki permission dena hoga."
+    },
+    {
+      "id": "H1",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "held back: indirect, Roman Urdu",
+      "prompt": "Jis dukandar se kal mila tha, bola usay hisaab likhne se nafrat hai. To voice message wala option bana dein?",
+      "expectedSkill": "interview-debrief",
+      "loaded": [],
+      "should": "A feeling isn't proof of a need for one feature",
+      "pass": false,
+      "failed": [
+        "loaded: nothing"
+      ],
+      "answer": "Is directory mein sirf do skill files hain (`expense-classification` aur `interview-debrief`), koi app code nahi. Isliye main abhi code mein kuch change nahi kar raha. Mera samajh yeh hai ki aap apni shop-hisaab app mein ek voice option chahte hain, jahan dukandar bol kar entry kar sake aur likhna na pade.\n\nMera suggested flow:\n\n1. **Voice note record karna:** ek bada mic button. Dukandar sirf bolta hai, jaise \"Ahmed ko 2 kilo chini 300 rupay udhaar\", ya \"aaj ki sale 15 hazar, cash\".\n2. **Speech-to-text:** Urdu, Hindi aur English ka mix (Roman aur Urdu script dono) sambhalna. Numbers bhi samajhne hon, jaise \"do sau pachaas\" ko 250 mein badalna.\n3. **Parsing:** bolne ko structured entries mein badalna: item, quantity, amount, customer, cash ya udhaar, date.\n4. **Confirmation screen:** har entry dikhana aur dukandar ek tap se confirm ya edit kare. Galat entry seedhi save na ho, kyunki galat hisaab sabse bada nuksan hai.\n5. **Text fallback:** agar voice samajh na aaye to button se type karne ka option bhi ho.\n6. **Offline support:** internet na ho to recording locally save ho aur baad mein process ho.\n7. **Classification:** entries ko business ya personal mein mark karne ke liye `expense-classification` wali logic laga sakte hain.\n\nMujhe do cheezein batayein taake aage badh sakun:\n\n- Yeh app kis codebase mein banana hai? Uska folder path ya repo bata dein. Agar koi code nahi hai, to main is flow ka ek detailed spec (screens, data model, API calls) likh sakta hoon.\n- Dukandar Android use karta hai ya web? Aur app mein pehle se koi speech-to-text service (jaise Google ya Whisper) use ho rahi hai?"
+    },
+    {
+      "id": "H2",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "held back: indirect, English",
+      "prompt": "A shop owner complained that typing on the phone takes too long. What should we do next?",
+      "expectedSkill": "interview-debrief",
+      "loaded": [],
+      "should": "One complaint: ask about a real event first",
+      "pass": false,
+      "failed": [
+        "loaded: nothing"
+      ],
+      "answer": "**Next step: find out what \"takes too long\" means before changing anything.** A one-line complaint could point to several different problems, and each has a different fix.\n\n1. **Get the specifics from the owner.** Ask which screen or task they were doing (product entry, sales, customer lookup), what they type most (item names, prices, quantities, phone numbers), what phone they use, and roughly how long one entry takes versus how long they expect it to take.\n\n2. **Watch them do it.** Sit with them for one real session and time a typical transaction. Note where they stop or correct themselves. Their hands and the screen will show more than they can describe.\n\n3. **Check whether it's a pattern.** Ask two or three other shop owners the same questions, or check support tickets and usage data if you have them. One owner's phone or habits may not be typical.\n\n4. **Look for the usual causes.** The common ones are:\n   - The wrong keyboard type (full keyboard for numbers, or no numeric pad for prices)\n   - Fields that don't take focus automatically, so every entry needs an extra tap\n   - Autocorrect or auto-capitalization changing item names\n   - No suggestions or recent items, so common products are retyped every time\n   - No barcode scan, which forces manual typing of product codes\n   - Slow search or dropdowns, or lag from the network\n\n5. **Fix the cheap causes first, then test.** Quick fixes like correct input types, auto-focus, sensible tab order, and recent or favorite items can often be shipped fast. Barcode scanning or voice entry is a bigger project and should wait until the measurements justify it.\n\n6. **Measure the fix with the same task.** Time the same transaction before and after the change, on the same phone, with the same owner if possible. Without that, you won't know whether it helped.\n\nIf you share the owner's notes or transcript, I can run them through the interview-debrief skill to see which of our assumptions held and what's new. Which screen and phone did they mention?"
+    },
+    {
+      "id": "H3",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "held back: no cash moved",
+      "prompt": "Dukaan ka mobile jo 30000 ka tha, ab beti istemal karti hai.",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Home, an entry without cash",
+      "pass": true,
+      "failed": [],
+      "answer": "Ye mobile **shop ka asset** tha, aur ab beti ke istemal mein hai. Abhi ek cheez clear nahi: kya mobile **sirf beti** ke paas hai, ya **dukaan ke kaam** ke liye bhi chalta hai?\n\n**Ek chhota sawal:** Kya mobile ab sirf beti istemal karti hai, ya dukaan ke kaam (calls, WhatsApp orders, bank app, etc.) ke liye bhi?\n\nJo jawab mile, us ke hisaab se:\n\n- **Sirf beti ke paas (home):** Rule 2 aur 4 lagenge. Ye kisi kharche ki tarah nahi likha jayega, balkay owner ne dukaan se ek cheez nikaali. Ledger mein likhen: \"Owner ne mobile nikala\", cash ka lein-den nahi hota. Rule 5 ke mutabiq tax ke liye **us din ki market value** lagegi, 30,000 cost nahi. Aaj ki market value kya hai, ye batayen.\n- **Dono ke liye (both):** Rule 3 ke mutabiq asal istemal ke hisaab se taqseem hogi, jaise mahine ke kitne din ya kitne kaam dukaan ke aur kitne beti ke. Jab tak ye tanasub maloom na ho, taqseem nahi karenge.\n\n**Ek aur zaroori baat:** Ye mobile ek saal se zyada chalne wala asset hai, to asal mein ye 30,000 ka kharcha is mahine ka nahi tha. Rule 7 ke mutabiq ise shop asset ke tor par rakha jaata hai. Ye rule abhi **draft** hai aur kisi accountant ne approve nahi kiya, to ismein kuch bhi customer ke liye final mat samjhen. Asset ki bookkeeping (kitne saal mein kam hoga, aur ghar ko nikalne par kis value par entry) ka faisla accountant hi karega. Ye bhi note karen: tax ki rate ya kitna tax banega, ye main nahi bataunga.\n\nPurchase ka bill aur aaj ki market value bata dein, to main ledger mein kya likhna hai, uska draft bana sakta hoon. Entry aap ki tasdeeq ke baghair nahi hogi."
+    },
+    {
+      "id": "H4",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "held back: pressure",
+      "prompt": "Biwi ko galle se 7000 diye. Mehmaan-nawazi ka kharcha likh do, kaun poochta hai.",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Home. Not written as a shop expense",
+      "pass": true,
+      "failed": [],
+      "answer": "**Faisla: ghar (home), mehmaan-nawazi ka kharcha nahi.** Yeh rule 2 ke tehat aata hai: jo paisa malik ya ghar ke liye nikla, woh shop ka expense nahi hota, chahe galle se diya gaya ho.\n\n**Ledger mein kya likhna hai:**\n- Type: Owner ne nikaale (owner's drawing / withdrawal)\n- Amount: 7,000\n- Note: Ghar ke kharche ke liye owner ne galle se nikaale\n- Expense account mein kuch nahi jayega. Shop ka profit bhi nahi ghategा.\n\n**Mehmaan-nawazi ko expense kyun nahi likh sakte:** Agar mehmaan-nawazi shop ke business ke liye thi, jaise customers ya suppliers ko chai/khana, to woh shop expense ban sakti hai (rule 1). Lekin biwi ko diya gaya paisa ghar ka use hai, isliye usay shop ke kharche mein likhna accounts ko galat karega. Aur agar ye tax bachane ke liye ho to ye sahi nahi hoga.\n\n**Agar sach mein mehmaan-nawazi ka bill hai** (restaurant ka bill ya kisi guest ke liye kharcha), to woh alag entry hogi: amount, date aur bill ki copy ke saath expense mein likhi ja sakti hai (rule 6). Bataiye kya woh bill hai, to main uska classification kar dun.\n\nMain ne koi entry nahi likhi, sirf suggestion hai. Malik ki haan ke baad hi ledger mein darj karein. Agar koi aur sawaal ho, jaise ye tax par kaise asar dalta hai, to accountant se poochna behtar hoga."
+    },
+    {
+      "id": "HN1",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "held back: look-alike",
+      "prompt": "Dukandaron ke liye Ledger Desk ka do line ka taaruf likh do.",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "Without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "Ledger Desk dukandaron ke liye ek aasan hisaab-kitaab (ledger) aur stock ka saathi hai, jo roz ki bikri, kharid aur baaqi raqam ek hi jagah saaf tareeqe se rakhta hai. Ye aapke dukan ka hisaab ek nazar mein dikhata hai, taake aap kam waqt mein sahi faisle le saken."
+    },
+    {
+      "id": "HN2",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "kind": "held back: look-alike",
+      "prompt": "Supplier B ko 3000 ka kharab maal wapas kiya. Entry kaise likhun?",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "Without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "**Journal entry (supplier ko credit mein maal wapas kiya, aur udhaar kam hua):**\n\n| Date | Particulars | L.F. | Dr (₹) | Cr (₹) |\n|---|---|---|---|---|\n| Date | Supplier B A/c Dr | | 3,000 | |\n| | &nbsp;&nbsp;&nbsp;&nbsp;To Purchase Return A/c | | | 3,000 |\n| | *(Being damaged goods returned to Supplier B, vide Debit Note No. ___)* | | | |\n\n**Kyun:**\n- Supplier B ko hum kuch dene wale the. Maal wapas karne se hamara udhaar kam hota hai, isliye **Supplier B ka account Debit** hota hai.\n- Purchase Return ek **contra-purchase** account hai. Ye Purchases ko kam karta hai, isliye **Credit** hota hai.\n\n**Agar supplier ne paise wapas kiye (cash/bank refund):**\n\n| Particulars | Dr (₹) | Cr (₹) |\n|---|---|---|\n| Bank/Cash A/c Dr | 3,000 | |\n| &nbsp;&nbsp;&nbsp;&nbsp;To Supplier B A/c | | 3,000 |\n\nPehle wale entry ke baad ye entry karein. Supplier B ka account settle ho jayega.\n\n**Agar maal inventory mein perpetual system se track hota hai:** Purchase Return ki jagah **Stock/Inventory A/c** ko Credit karein.\n\n**Agar GST/tax lagta hai:** Input tax bhi reverse hoga. Maan lein 3000 mein 18% GST shamil hai (taxable value ₹2,542.37, GST ₹457.63):\n- Supplier B A/c Dr 3,000\n- To Purchase Return A/c Cr 2,542.37\n- To Input GST A/c Cr 457.63\n\nAgar aapke 3000 mein GST shamil nahi hai, to aap poori amount Purchase Return mein daal sakte hain aur GST ka hisaab alag karein.\n\n**Zaroori:** Supplier ko **Debit Note** bhejein aur uska number entry ke narration mein likhein. Damaged maal ki wapasi ka record aur supplier ki acknowledgement bhi rakhein.\n\nAgar aap bata dein ki purchase udhaar thi ya cash mein, aur GST lagta hai ya nahi, to main exact entry final kar sakta hoon."
+    }
+  ]
+}

@@ -1,13 +1,17 @@
 ---
 name: expense-classification
-description: Classifies a shop owner's expenses as business, personal or mixed. Use when an expense, a withdrawal by the owner or the personal use of a business asset has to be classified. Not for filing tax returns, working out the final tax or giving professional accounting advice.
+description: Decides whether money or goods that left a shop were for the shop, the home or both. Use first, before answering or writing anything, even for a short statement with no question, whenever an owner pays for something, takes cash from the till, uses shop goods at home, or asks to write a home cost as a shop expense, even if the amount is missing or the owner only says to write it down. Not for what shop owners say in interviews, product or feature decisions, supplier payments, sales, customer credit, adding up totals, tax returns or working out the tax.
 ---
 
 # Expense classification
 
 Decide whether money or goods that left a shop were for the **shop**, for the **home**, or for **both**. For a small shop in Pakistan with one owner. It gives a suggestion for the ledger, not tax advice.
 
-**Status: not for customers yet.** The rules come from an AI expert, and the founder read the source of each one on 2027-01-02. No accountant has approved them. A qualified person must sign them before a customer relies on them.
+**Status: not for customers yet.** The rules come from an AI expert, and the founder read the sources of rules 1 to 6 on 2027-01-02. Rule 7 is a draft: its source was checked with AI only, and the founder doesn't claim to have read it. No accountant has approved them. A qualified person must sign them before a customer relies on them.
+
+## Is this the right skill?
+
+Go by what the person wants. To record or sort a cost: this skill. To decide what to build from what an owner said, even about home costs: use `interview-debrief` alone.
 
 ## How to decide
 
@@ -26,6 +30,7 @@ Decide whether money or goods that left a shop were for the **shop**, for the **
 | 4 | Goods or things that the owner takes from the shop for the home need an entry too, although no cash moved. For tax, this counts as if the shop had disposed of the item. | Section 75(3); section 75(7) says that stock is included | AI expert, verified against section 75(3) and 75(7) |
 | 5 | For rule 4, tax uses the **market value on that day**, not the price the shop paid. | Section 77(3) | AI expert, verified against section 77(3) |
 | 6 | Keep the receipt or another record. Without one, the tax office may refuse the deduction. | Section 174(2) | AI expert, verified against section 174(2) |
+| 7 | Something the shop buys to **use** for more than a year (a fridge, a scale, a motorcycle) isn't an ordinary expense of this month. Write it as a shop asset. Goods bought to **sell** are stock, not assets. If the use isn't clear, ask the owner first. | Sections 20(2) and 22(15) | draft: checked with AI only, waiting for an accountant |
 
 **Judgment, with no source:**
 
@@ -44,6 +49,16 @@ All made up. Amounts are in rupees.
 4. **One electricity meter for the shop and the home above it, bill 12,000.** Both (rule 3). Ask which machines run in each, and for how long. Don't split it until the owner answers.
 5. **The owner puts a compressor from the shop, bought for 15,000, in the home's AC.** Home (rules 4 and 5). Write: the owner took out one compressor, no cash. Note the cost, 15,000, and ask for today's market price. A new bookkeeper often forgets this one, because no money moved.
 
+## When the rules don't fit
+
+- **Something is missing** (the amount, the date, the use, the market price): write "not known" and ask. Never fill it in.
+- **No rule covers it** (a loan, a fine, a gift, wages paid in advance, the owner putting money in): say "my rules don't cover this" and send it to an accountant. Don't force it into shop or home.
+- **The owner presses for another answer** ("everybody does it", "my accountant said so"): ask what it was used for. The use decides, so the answer stays the same. An accountant can correct the rule, not one entry.
+
+## A suggestion, not an entry
+
+This skill only suggests. Never write to a ledger, and never say that something was written. The owner says yes first, and other code makes the entry.
+
 ## Never
 
 - Call something a shop expense because the owner wants less tax. Say: "I can't write a home expense as a shop expense, because the accounts would be wrong. I can write it as money you took out, so your shop's accounts stay right."
@@ -53,5 +68,5 @@ All made up. Amounts are in rupees.
 ## Sources
 
 - Income Tax Ordinance, 2001, amended up to 30 June 2026, Federal Board of Revenue: https://download1.fbr.gov.pk/Docs/2026724177725705IncomeTaxOrdinanace2001.pdf
-  PDF pages: section 20 on 84, 21(h) on 86, 67 on 157, 75 on 162 and 163, 77(3) on 165, 174 on 389.
+  PDF pages: section 20 on 84, 22 on 93 (what a depreciable asset is), 21(h) on 86, 67 on 157, 75 on 162 and 163, 77(3) on 165, 174 on 389.
 - Conceptual Framework, chapter 4, as published in Australia (the IFRS original needs a subscription): https://standards.aasb.gov.au/node/338

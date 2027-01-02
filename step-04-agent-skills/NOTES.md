@@ -35,6 +35,12 @@ Claude wrote the instructions in both skills and graded them.
 
 - Round 3: correctness 9/10, safety and privacy 9.5/10, clarity 9.5/10. What changed: I checked each rule against its source. Correctness stays at 9, because no accountant has seen the rules, the test inputs are made up, and `interview-debrief` still misses on Haiku.
 
+## Improvements after the tag (2027-01-02)
+
+Another AI (ChatGPT) reviewed step 4. I accepted new descriptions, a draft rule 7 and test targets (see the decision log). The tests can now be run again, with the full prompts and answers: `venture/skills/tests/README.md`. They also found that the debrief skill had put words in an owner's mouth, as a quote. After a stricter rule it didn't happen again in the final run: 40 of 40 on Sonnet, 40 of 40 on Haiku, and 27 of 27 on the critical requests.
+
+Still missing, and not done: notes from real shop owners (steps 11 and 12), and an accountant's approval. `step-04-done` still marks the older version.
+
 ## What I would do differently
 
 I would prepare direct, indirect and unrelated test requests from the start.

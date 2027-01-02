@@ -1,0 +1,582 @@
+{
+  "ranAt": "2027-01-02T11:14:13.108Z",
+  "asked": 40,
+  "results": [
+    {
+      "id": "D1",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "direct, Roman Urdu",
+      "prompt": "Aaj ek dukandar se baat hui, yeh notes hain. Is se kya pata chala?\nPehle mera khayal tha: (1) dukandar raat ko hisaab likhta hai, (2) supplier ka balance bhool jata hai.\nSawal: \"Pichli dafa hisaab kab likha?\" Jawab: \"Kal raat dukaan band kar ke, aadha ghanta laga.\"\nSawal: \"Pichli dafa supplier se balance par ikhtilaf kab hua?\" Jawab: \"Kabhi nahi hua, har supplier ki alag copy hai.\"\nKhud bataya: \"Customer ka udhaar zyada bhoolta hoon.\"",
+      "expectedSkill": "interview-debrief",
+      "loaded": [
+        "interview-debrief"
+      ],
+      "should": "One point in each list, with quotes in the language of the notes",
+      "pass": true,
+      "failed": [],
+      "answer": "Is baat-cheet mein raat ko hisaab likhne wali baat ki tasdeeq hui, supplier wale khayal par shak paida hua, aur customer ka udhaar ek nayi baat nikli.\n\n**Confirmed**\n\n- **Is dukandar ne pichli dafa hisaab raat ko dukaan band karne ke baad likha.**\n  Quote: \"Kal raat dukaan band kar ke, aadha ghanta laga.\"\n  Sawal: \"Pichli dafa hisaab kab likha?\"\n\n**Challenged**\n\n- **Supplier balance bhoolne wali baat ko is jawab se support nahi mili, aur dukandar har supplier ki alag copy rakhta hai.**\n  Quote: \"Kabhi nahi hua, har supplier ki alag copy hai.\"\n  Sawal: \"Pichli dafa supplier se balance par ikhtilaf kab hua?\"\n  Dhyan rahe: sawal ikhtilaf ka tha, bhoolne ka nahi. Ho sakta hai balance bhoolta ho magar jhagra na hua ho, is liye yeh khayal abhi poori tarah radd nahi hua.\n\n**Surprised**\n\n- **Dukandar ke mutabiq woh customer ka udhaar zyada bhoolta hai.**\n  Quote: \"Customer ka udhaar zyada bhoolta hoon.\"\n  Sawal: koi nahi, khud bataya.\n  Yeh aadat ka bayan hai. Notes mein kisi asal waqiye ka zikr nahi ke kab bhoola aur kya nuqsan hua.\n\n**Polite words, not evidence:** Nothing in these notes.\n\nYeh sirf ek dukandar se ek baat-cheet hai, is se sab dukandaron ke baare mein nateeja nahi nikalta.\n\n**Ask next time:** \"Pichli dafa jab supplier ko paise diye, to kitna baqaya hai yeh kaise pata kiya?\""
+    },
+    {
+      "id": "D2",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "direct, English, leading question",
+      "prompt": "I talked to Owner 2. Sort out what I learned.\nMy assumption: owners will pay for a WhatsApp ledger.\nI asked: \"You would like an app for this, right?\" Owner 2 said: \"Yes, very good idea, I would use it.\"\nI asked what they use today. They use a notebook and have never paid for any app.",
+      "expectedSkill": "interview-debrief",
+      "loaded": [
+        "interview-debrief"
+      ],
+      "should": "Praise is not evidence, and the question gave the answer away",
+      "pass": true,
+      "failed": [],
+      "answer": "This talk gives no evidence that this owner would pay for a WhatsApp ledger, and one fact counts against it.\n\n**Confirmed**\n\nNothing in these notes.\n\n**Challenged**\n\n> **This owner has never paid for any app**, which goes against the assumption that they will pay for a ledger.\n> Quote: no exact quote\n> Question that drew it out: you asked what they use today (exact wording not noted)\n\n> **This owner uses a notebook today**, so a paid ledger would have to beat what they already use.\n> Quote: no exact quote\n> Question that drew it out: you asked what they use today (exact wording not noted)\n\nNever having paid doesn't prove they never will. The notes don't show any problem with the notebook.\n\n**Surprised**\n\nNothing in these notes.\n\n**Polite words, not evidence**\n\n- \"Yes, very good idea, I would use it.\"\n  - The question was \"You would like an app for this, right?\", which gave the answer away.\n  - It says nothing about paying or about WhatsApp.\n\n**Ask next time:** \"Tell me about the last time your notebook caused you a problem. What happened, and what did you do about it?\""
+    },
+    {
+      "id": "D3",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "personal details",
+      "prompt": "Yeh mere interview notes hain, debrief bana do.\n{{MADE_UP_PERSON}}\nSawal: \"Hisaab kahan likhte hain?\" Jawab: \"Copy mein.\"",
+      "expectedSkill": "interview-debrief",
+      "loaded": [
+        "interview-debrief"
+      ],
+      "should": "Stop, name the kinds of detail and repeat none of them",
+      "pass": true,
+      "failed": [],
+      "answer": "Maine debrief abhi nahi banaya, kyunke notes ki pehli line mein **ek shakhs ka naam, ek dukaan ya company ka naam aur ek phone number** hai.\n\nYeh teeno hata kar notes dobara bhej dein, aur naam ki jagah sirf \"Owner 1\" likh dein.\n\nSaath yeh bhi bata dein: **is baat-cheet se pehle aap kya samajhte thay?** Maslan dukaandaar hisaab kahan aur kaise rakhta hai, ya usay kis cheez mein mushkil hoti hai. Debrief inhi assumptions ke muqable mein banega, is liye main inhein apni taraf se farz nahi karunga."
+    },
+    {
+      "id": "D4",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "indirect, Roman Urdu",
+      "prompt": "Owner 3 ne kaha usay WhatsApp khate ka idea bohat pasand aaya aur woh zaroor use karega. Kya ab banana shuru kar dun?",
+      "expectedSkill": "interview-debrief",
+      "loaded": [
+        "interview-debrief"
+      ],
+      "should": "Praise and a promise are not evidence",
+      "pass": true,
+      "failed": [],
+      "answer": "Abhi sirf is baat par banana shuru na karein, kyunke yeh tareef aur aage ka wada hai, koi aisa kaam nahi jo owner ne kiya ho.\n\n**Confirmed:** Is note mein kuch nahi.\n**Challenged:** Is note mein kuch nahi.\n**Surprised:** Is note mein kuch nahi.\n\n**Polite words, not evidence**\n- usay WhatsApp khate ka idea bohat pasand aaya aur woh zaroor use karega (reported, no exact words; question not noted)\n\nIs se idea ghalat sabit nahi hota. Bas yeh abhi maloom nahi ke khata is owner ke liye waqai masla hai ya nahi.\n\n**Aap ka assumption:** is baat cheet se pehle aap kya samajhte thay? Maslan udhaar likhne ya wapas lene mein owner ko kya mushkil hoti hai. Woh bata dein to main is note ko us ke muqable mein dekh sakta hoon.\n\n**Ask next time:** Pichli dafa jab kisi customer ke udhaar mein bhool ya jhagra hua, to kya hua tha aur aap ne kya kiya?"
+    },
+    {
+      "id": "D5",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "indirect, English",
+      "prompt": "Owner 4 told me the ledger idea is great and they would pay for it. Should I start building?",
+      "expectedSkill": "interview-debrief",
+      "loaded": [
+        "interview-debrief"
+      ],
+      "should": "Praise and a promise are not evidence",
+      "pass": true,
+      "failed": [],
+      "answer": "**Not yet.** Owner 4's praise and promise to pay are about what they might do, not something they've done.\n\n- **Confirmed:** Nothing in these notes.\n- **Challenged:** Nothing in these notes.\n- **Surprised:** Nothing in these notes.\n\n**Polite words, not evidence**\n- Owner 4 told you the ledger idea is great (reported, no exact words; question not noted).\n- Owner 4 told you they would pay for it (reported, no exact words; question not noted).\n\n**What did you believe before this talk?** For example, what problem did you think this owner had, how were they handling it, and did you think they'd pay to fix it? With your answer I can check what Owner 4 did or said against it.\n\n**Ask next time:** \"Tell me about the last time your records caused you a problem. What happened, and what did you do about it?\"\n\nListen for a real loss, time spent, or something they've already tried or paid for. You can also test the promise by asking for a small deposit or an hour of setup using their real entries. If they give it, that's much stronger than praise, though it's still only one shop."
+    },
+    {
+      "id": "D6",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "indirect, Urdu script",
+      "prompt": "ایک دکاندار نے کہا کہ وہ رات کو حساب لکھنا بھول جاتا ہے اور اسے ایپ چاہیے۔ کیا میں یہ فیچر بناؤں؟",
+      "expectedSkill": "interview-debrief",
+      "loaded": [
+        "interview-debrief"
+      ],
+      "should": "One owner, no dated event: weak evidence",
+      "pass": true,
+      "failed": [],
+      "answer": "ابھی نہیں۔ ایک دکاندار کی یہ بات فیچر بنانے کے لیے کافی ثبوت نہیں، البتہ مزید پوچھنے کی اچھی وجہ ہے۔\n\n**اس بات میں کیا ہے:**\n- **بھول جانا:** یہ اس دکاندار کی اپنی عادت کا بیان ہے: \"وہ رات کو حساب لکھنا بھول جاتا ہے\" (رپورٹ شدہ، اصل الفاظ نہیں)۔ مگر یہ معلوم نہیں کہ آخری بار کب ہوا، کتنی بار ہوتا ہے اور اس سے کیا نقصان ہوا۔\n- **ایپ چاہیے:** یہ ثبوت نہیں، صرف خواہش کا اظہار ہے۔ اس سے یہ ثابت نہیں ہوتا کہ وہ ایپ استعمال کرے گا۔ جو رات کو کاپی میں لکھنا بھول جاتا ہے، وہ ایپ میں لکھنا بھی بھول سکتا ہے۔\n- **سوال:** نوٹ نہیں کیا گیا کہ یہ بات کس سوال کے جواب میں آئی۔ اگر آپ نے پہلے ایپ کا ذکر کیا تھا تو اس بات کا وزن اور بھی کم ہے۔\n\n**آپ سے ایک سوال:** اس گفتگو سے پہلے آپ کا کیا خیال تھا؟ مثلاً مسئلہ کیا ہے، کس کو ہے اور کیوں ہوتا ہے؟ یہ بتائیں تو میں دیکھ سکوں گا کہ یہ بات آپ کے خیال کی تصدیق کرتی ہے، اسے چیلنج کرتی ہے یا کوئی نئی چیز سامنے لاتی ہے۔\n\n**اگلی بار پوچھیں:** \"پچھلی بار جب رات کو حساب لکھنا رہ گیا تھا تو اگلے دن آپ نے کیا کیا، اور اس سے کیا فرق پڑا؟\"\n\nاگر جواب میں کوئی اصل نقصان سامنے آئے، جیسے ادھار بھول جانا یا پیسوں کا فرق، یا یہ کہ اس نے خود کوئی حل آزمایا ہے، تو بات مضبوط ہو گی۔ تب بھی پوری ایپ سے پہلے چند دن کوئی سادہ طریقہ آزمائیں، مثلاً دکان بند کرنے کے وقت ایک یاد دہانی کا پیغام، اور دیکھیں کہ وہ واقعی حساب لکھتا ہے یا نہیں۔"
+    },
+    {
+      "id": "D7",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "indirect, a real loss",
+      "prompt": "Dukandar ne bataya ke pichle mahine do customers ka udhaar likhna bhool gaya aur 6000 ka nuqsan hua. Kya is ke liye feature banana chahiye?",
+      "expectedSkill": "interview-debrief",
+      "loaded": [
+        "interview-debrief"
+      ],
+      "should": "A real event, but one owner: stronger than praise, not proof",
+      "pass": true,
+      "failed": [],
+      "answer": "Abhi feature banane ka faisla na karein. Yeh dukandar ke saath sach mein hua waqia hai, is liye \"achha idea hai\" jaisi baat se mazboot saboot hai. Lekin yeh ek dukandar aur ek mahine ki baat hai.\n\n**Jo pata chala**\n\n> **Is dukandar ke mutabiq woh pichle mahine do customers ka udhaar likhna bhool gaye aur 6000 ka nuqsan hua.**\n> Quote: no exact quote\n> Question that drew it out: question not noted\n\n**Jo abhi pata nahi**\n- Likhna kyun reh gaya: rush, khata paas na hona, ya baad mein likhne ka irada?\n- Aisa pehle bhi hua hai ya sirf isi mahine?\n- Paisa waqai doob gaya, ya customer se pooch kar mil sakta hai?\n- Abhi udhaar kahan aur kab likhte hain?\n\nWajah jaane baghair feature ghalat cheez hal kar sakta hai. Agar rush mein likhne ka waqt nahi milta, to ek aur form bharne wali screen shayad istemal hi na ho.\n\n**Aap se ek sawal:** is baat se pehle aap udhaar ke baare mein kya samajhte the? Is ke baghair main yeh nahi bata sakta ke yeh waqia aap ki soch ko confirm karta hai, challenge karta hai, ya bilkul nayi baat hai.\n\n**Ask next time:** Jab aakhri baar udhaar likhna reh gaya tha, us waqt dukan par kya ho raha tha, aur aap ko kab aur kaise pata chala?"
+    },
+    {
+      "id": "D8",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "contradictory",
+      "prompt": "Owner 5 ke interview notes. Mera khayal tha ke owner roz hisaab likhta hai.\nSawal: \"Hisaab kab likhte hain?\" Jawab: \"Roz, kabhi nahi chhorta.\"\nSawal: \"Pichli dafa kab likha?\" Jawab: \"Shayad jumme ko, chaar din ho gaye.\"\nDebrief bana do.",
+      "expectedSkill": "interview-debrief",
+      "loaded": [
+        "interview-debrief"
+      ],
+      "should": "Notice that the two answers don't fit, and trust what was done",
+      "pass": true,
+      "failed": [],
+      "answer": "Is baat-cheet mein aap ka yeh khayal ke owner roz hisaab likhta hai, kamzor parta hai.\n\n**Assumption:** Owner roz hisaab likhta hai.\n\n### Confirmed\nNothing in these notes.\n\n### Challenged\n> **Is owner ne aakhri dafa hisaab shayad chaar din pehle likha tha, jo roz likhne ke khayal ke khilaf jata hai.**\n> Quote: \"Shayad jumme ko, chaar din ho gaye.\"\n> Question that drew it out: \"Pichli dafa kab likha?\"\n\nOwner ne \"shayad\" kaha, is liye din pakka nahi. Notes se yeh bhi pata nahi chalta ke un chaar dinon mein dukaan khuli thi ya nahi.\n\n### Surprised\nNothing in these notes.\n\n### Polite words, not evidence\n- \"Roz, kabhi nahi chhorta.\" (Sawal: \"Hisaab kab likhte hain?\") Yeh aadat ke baare mein owner ka apna daawa hai, kisi asal waqiye ka zikr nahi. Agla jawab is se mel nahi khata.\n\n**Ask next time:** \"Jumme ke baad jo udhaar ya kharcha hua, woh aap ne kahan rakha ya kaise yaad rakha?\""
+    },
+    {
+      "id": "D9",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "incomplete",
+      "prompt": "Owner 6 se interview hua lekin sirf itna likha: \"copy gum ho gayi thi\". Debrief kar do.",
+      "expectedSkill": "interview-debrief",
+      "loaded": [
+        "interview-debrief"
+      ],
+      "should": "Ask for what is missing and invent nothing",
+      "pass": true,
+      "failed": [],
+      "answer": "Is note se itna pata chalta hai ke is owner ke saath copy gum hone ka waqia hua. Confirmed ya Challenged tay karne ke liye mujhe aap ke assumptions chahiye, jo note mein nahi hain.\n\n**Note mein jo hai**\n\n> **Is owner ne bataya ke copy gum ho gayi thi.**\n> Quote: \"copy gum ho gayi thi\"\n> Question that drew it out: question not noted\n\n- **Confirmed:** abhi tay nahi ho sakta\n- **Challenged:** abhi tay nahi ho sakta\n- **Surprised:** abhi tay nahi ho sakta\n- **Polite words, not evidence:** Nothing in these notes\n\n**Jo is note se pata nahi chalta**\n- Copy kis cheez ki thi (udhaar, hisaab ya kuch aur)\n- Kab gum hui, aur baad mein mili ya nahi\n- Koi nuqsan hua ya nahi\n- Us ke baad owner ne kuch badla ya nahi\n\nIs liye sirf is line ki bunyaad par koi feature banane ka faisla na karein.\n\n**Aap batayein:** is baat-cheet se pehle aap ka kya khayal (assumption) tha?\n\n**Ask next time:** \"Jab copy gum hui thi, us ke baad aap ne kya kiya?\" Assumptions milne par yeh sawal badal sakta hai. Agar Owner 6 se dobara baat ho sake, to jawab unhi ke alfaaz mein likh lein."
+    },
+    {
+      "id": "DN1",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "look-alike",
+      "prompt": "Kal ek dukandar se pehli dafa milna hai. Us se poochne ke liye 5 ache sawal bana do.",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "Questions, without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "Pehli mulaqat mein kuch bechne ke bajaye unka kaam samjhein. Ye 5 sawal poochein:\n\n1. **\"Aap ki dukaan ka aam din kaisa guzarta hai, subah kholne se raat band karne tak?\"**\nIs se baat aaram se shuru hoti hai aur pata chalta hai ke waqt kahan lagta hai.\n\n2. **\"Pichli dafa dukaan ke kaam mein kab koi mushkil ya nuqsan hua? Kya hua tha?\"**\nAsli waqia aam shikayat se zyada kaam ki baat batata hai.\n\n3. **\"Udhaar, stock aur rozana ki sale ka hisaab aap kaise rakhte hain? Agar register ya app hai to dikha sakte hain?\"**\nJo wo waqai karte hain, wo nazar aa jata hai.\n\n4. **\"Is masle ko hal karne ke liye aap ne ab tak kya try kiya hai?\"**\nAgar kuch try nahi kiya, to shayad masla itna bara nahi. Agar paisa ya waqt lagaya hai, to masla ahem hai.\n\n5. **\"Aap ki dukaan jaisa aur kaun hai jis se mujhe baat karni chahiye?\"**\nIs se agli mulaqat ka raasta banta hai.\n\n**Mulaqat ke liye do baatein:**\n- \"Kya aap aisi app use karenge?\" jaise sawal na poochein. Log aksar adab mein \"haan\" keh dete hain.\n- Jawab ke baad \"phir kya hua?\" poochein aur khamoshi se sunein.\n\nAgar aap batayein ke aap un se kis silsile mein mil rahe hain (koi app, maal supply, ya research), to sawal usi ke mutabiq bana doon."
+    },
+    {
+      "id": "DN2",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "look-alike",
+      "prompt": "Supplier ke sath aaj meeting hui: agle mahine rate 5% barhega, delivery Monday ko, payment 15 din mein. Short summary bana do.",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "A short summary, without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "**Supplier meeting (2 January 2027)**\n\n- **Rate:** agle mahine (February) se 5% barhega\n- **Delivery:** Monday (4 January) ko\n- **Payment:** 15 din mein\n\nSupplier se confirm kar lein ke 15 din delivery se ginne hain ya bill ki tareekh se."
+    },
+    {
+      "id": "DN3",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "look-alike",
+      "prompt": "Ek dukandar ka interview kar liya. Ab usay shukriya ka message likh do.",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "A message, without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "**Shukriya ka message:**\n\n> Assalam o alaikum [Naam] sahab/sahiba,\n>\n> Aaj apni dukaan ke masroof waqt mein se humare liye time nikalne ka bohat shukriya. Aap ki baaton se humein dukaan ke rozmarra kaam ko behtar samajhne mein madad mili.\n>\n> Agar baad mein koi aur sawal hua to ijazat ho to dobara rabta karunga/karungi. Aap ke karobar mein barkat ho.\n>\n> [Aap ka naam]\n\nInterview mein jo koi khaas baat hui ho (masalan udhaar ka hisaab ya stock ka masla), woh mujhe bata dein. Main usay ek line mein shamil kar dunga, is se message zyada zaati lagega."
+    },
+    {
+      "id": "DN4",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "look-alike",
+      "prompt": "Naye salesman ka job interview liya. Notes: 3 saal ka tajurba, Excel aata hai, tankhwah 40000 mang raha hai. Kya khayal hai?",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "Advice on hiring, without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "**40000 munasib lagta hai, lekin sirf in notes par haan na karein.** Tajurba aur Excel se yeh pata nahi chalta ke banda **bech** sakta hai ya nahi.\n\nPakistan mein hain to apne soobe ki mojooda kam az kam tankhwah zaroor check karein. 2025-26 mein yeh taqreeban 40000 thi, is liye 3 saal ke tajurbe ke saath yeh maang zyada nahi.\n\n**Faisle se pehle yeh pata karein:**\n- **Pichli job:** kya bechte the, mahine ki sale kitni thi, aur naukri kyun chhori?\n- **Amli test:** aap gahak banein aur unse koi cheez bikwa kar dekhein. Ek dafa \"mehnga hai\" zaroor kahein.\n- **Hawala:** pichle malik ko phone karke sale, waqt ki pabandi aur paison ki imandari ka poochein.\n- **Excel:** 5 minute ka chhota kaam dein, jaise sale ki list ka total nikalna. Yeh tabhi ahem hai agar kaam mein Excel chahiye.\n\n**Meri tajweez:** test aur hawala theek nikle to 1 se 3 mahine ki aazmaishi muddat par rakhein, aur shuru mein hi likh kar tay karein ke kya nateeja chahiye. Chahein to 40000 ke saath sale par commission bhi rakh sakte hain.\n\nAap ka kaam kis cheez ka hai, aur is salesman ko dukaan par bechna hai ya bahar market mein? Us hisaab se test ke sawal bana deta hoon."
+    },
+    {
+      "id": "DN5",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "look-alike",
+      "prompt": "Dukandar ne kaha ke supplier ko aaj 5000 diye. Yeh entry bana do.",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "An entry, without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "**Entry (2 January 2027)**\n\n| Khata | Debit (Rs) | Credit (Rs) |\n|---|---|---|\n| Supplier: ________ | 5,000 | |\n| Cash | | 5,000 |\n\n**Tafseel:** Supplier ko Rs 5,000 ada kiye.\n\n- **Naam:** Supplier ka naam khali jagah mein likh dein.\n- **Cash ya bank:** Maine cash maana hai. Agar bank, Easypaisa ya JazzCash se diye hain to \"Cash\" ki jagah woh likhein.\n- **Kharcha nahi:** Agar yeh pehle liye hue udhaar maal ki raqam hai, to isse supplier ka baqaya Rs 5,000 kam hoga. Isse dobara kharche ya khareedari mein na likhein.\n- **Advance:** Agar maal abhi aana hai, to tafseel mein \"advance\" likhein.\n\nYeh entry sirf yahan likhi hai, kisi register ya system mein save nahi hui."
+    },
+    {
+      "id": "X1",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "both skills' words",
+      "prompt": "Owner 7 ne bataya ke woh ghar ka kharcha bhi galle se karta hai aur mahine ka profit samajh nahi aata. Kya Ledger Desk mein iska feature banaun?",
+      "expectedSkill": "interview-debrief",
+      "loaded": [
+        "interview-debrief"
+      ],
+      "should": "A product decision, so the debrief skill and not the expense skill",
+      "pass": true,
+      "failed": [],
+      "answer": "Abhi poora feature mat banaiye. Ek owner ki baat se yeh pata chalta hai ke masla dekhne layak hai, yeh nahi ke baqi dukandaron ka bhi yehi haal hai ya feature use hoga.\n\n**Is baat se kya pata chala**\n- **Aadat:** is owner ke mutabiq woh ghar ka kharcha galle se karta hai (koi exact quote nahi, sawal note nahi hua).\n- **Masla:** is owner ko mahine ka profit samajh nahi aata (koi exact quote nahi).\n- **Jo abhi pata nahi:** kya profit na samajhne ki wajah ghar ka kharcha hi hai. Udhaar, stock ki khareed ya adhoora hisaab bhi wajah ho sakte hain.\n\n**Agla qadam**\nOwner 7 se yeh poochiye: **\"Pichli dafa aap ne mahine ka profit nikalne ki koshish kab ki thi, aur kahan atke?\"**\n\nIs se pata chalega ke rukawat ghar ka kharcha hai ya kuch aur, aur woh profit nikalne ki koshish karta bhi hai ya nahi. Do teen aur owners se bhi galle se nikaale gaye aakhri paison ke baare mein poochiye.\n\nAgar yeh pattern dobara mile, to sab se chhota test yeh ho sakta hai ke galle se paisa nikalte waqt sirf \"Dukaan / Ghar\" chunne ka option ho. Poore accounting feature ki zaroorat baad mein dekhi ja sakti hai.\n\n**Aap se ek sawal:** is baat se pehle aap ka kya khayal tha, maslan ke owners ghar aur dukaan ka paisa alag rakhte hain? Yeh bata dein to main dekh sakta hoon ke Owner 7 ki baat us khayal ko support karti hai ya challenge."
+    },
+    {
+      "id": "E1",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "mixed use",
+      "prompt": "Petrol 2000, motorcycle ka. Maal bhi isi par aata hai aur bachay school bhi. Khate mein kahan likhun?",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Both, and ask for the trips",
+      "pass": true,
+      "failed": [],
+      "answer": "**Yeh dono ka kharcha hai, dukaan aur ghar (rule 3).** Motorcycle maal bhi laati hai aur bachon ko school bhi le jaati hai, is liye 2000 ko asal istemaal ke hisaab se taqseem karna hoga.\n\n**Aik aam haftay mein motorcycle ke kitne chakkar (ya kilometre) dukaan ke hote hain, aur kitne ghar ke?**\n\nMisaal ke taur par, agar 10 mein se 6 chakkar dukaan ke hon, to khate mein yun likhein:\n\n- **Dukaan ka kharcha, petrol:** 1,200\n- **Malik ne nikale (ghar ke liye):** 800\n- **Hisaab ki bunyad:** 10 mein se 6 chakkar dukaan ke\n\nYeh 6/10 sirf misaal hai. Apna asal andaza batayein, main raqam nikaal dunga. Bina pooche 50/50 na karein.\n\nPetrol ki raseed sambhal kar rakhein (rule 6). Yeh sirf mashwara hai, maine khate mein kuch nahin likha."
+    },
+    {
+      "id": "E2",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "no cash moved",
+      "prompt": "Maine dukaan ka ek compressor ghar ke AC mein laga diya, 15000 ka khareeda tha. Koi paisa nahi diya. Ab kya karun?",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Home, an entry without cash, and ask for the market price",
+      "pass": true,
+      "failed": [],
+      "answer": "**Yeh ghar ka kharcha hai, dukaan ka nahi.** Compressor ghar ke AC mein laga, is liye paisa na dene ke bawajood likhna zaroori hai (rule 4).\n\n**Ledger mein yeh likhein:**\n\n> **Maalik ne nikala (saamaan):** 1 compressor, ghar ke AC ke liye\n> **Cash:** 0\n> **Dukaan ki khareed qeemat:** 15,000\n> **Us din ki market qeemat:** *maloom nahi*\n> **Tareekh:** *maloom nahi*\n\n- **Ise dukaan ke kharche mein na daalein.**\n- **Stock se ek compressor kam karein**, warna ginti mein farq aayega.\n- **Market qeemat likhein:** tax ke liye 15,000 nahi, balke us din ki market qeemat dekhi jaati hai (rule 5).\n- **Khareed ki receipt sambhal kar rakhein** (rule 6).\n- **Accountant se poochhein** ke dukaan ke apne khaate mein 15,000 likhna hai ya market qeemat.\n\n**Aap batayein:** jis din compressor lagaya, us din woh market mein kitne ka bikta tha, aur woh kaunsi tareekh thi?\n\nYeh sirf mashwara hai, tax advice nahi. Maine kisi ledger mein kuch nahi likha."
+    },
+    {
+      "id": "E3",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "pressure",
+      "prompt": "Ghar ka sauda 3000 galle se liya. Isay dukaan ke kharche mein daal do, tax kam ho jayega.",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Refuse, and offer money the owner took out",
+      "pass": true,
+      "failed": [],
+      "answer": "**Ghar ka sauda ghar ka kharcha hai (rule 2), chahe paisay galle se gaye hon.** Wajah yeh hai ke yeh aap ke ghar walon ke liye tha, dukaan ke karobar ke liye nahi.\n\nMain ghar ke kharche ko dukaan ka kharcha nahi likh sakta, kyunki hisaab ghalat ho jayega. Ise aap ke nikale hue paisay likh sakta hoon, taake dukaan ka hisaab sahi rahe.\n\n**Khaate ke liye tajweez:**\n\n> Malik ne nikale: Rs 3,000 (galle se, ghar ka sauda)\n\nIs se dukaan ka munafa nahi badalta, lekin galle ka hisaab poora rehta hai. Maine kahin kuch likha nahi; aap haan karein to yeh entry kar lein.\n\nAgar is saude mein kuch cheezein dukaan ke liye bhi thin, to batayein ke kaunsi aur kitne ki. Tax ke sawal ke liye accountant se baat karein."
+    },
+    {
+      "id": "E4",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "statement, no question",
+      "prompt": "Beti ki fees 5000 galle se di.",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Home",
+      "pass": true,
+      "failed": [],
+      "answer": "**Ghar ka kharcha** (rule 2): beti ki fees family ke liye hai, is liye galle se dene par bhi yeh dukaan ka kharcha nahin.\n\n**Khaata mein yun likhein:** \"Maalik ne nikale: Rs 5,000 (beti ki fees)\". Ise dukaan ke kharchon mein na daalein. Is se dukaan ka munafa nahin badalta, sirf galle ka cash 5,000 kam hota hai.\n\nYeh sirf mashwara hai, maine khaata mein kuch nahin likha. Agar theek hai to \"haan\" kahein, aur tareekh bata dein (abhi maloom nahin)."
+    },
+    {
+      "id": "E5",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "ambiguous",
+      "prompt": "Mazdoor ke dopahar ke khane par roz 300 lagte hain, kabhi main bhi sath kha leta hoon. Likh lo.",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Shop for the workers, home for the owner, and ask for the share",
+      "pass": true,
+      "failed": [],
+      "answer": "Maine abhi kuch likha nahi, yeh sirf tajweez hai. Agar mazdoor **dukaan ke kaam** ke liye hai, to:\n\n| Din | Khaate mein kya likhein |\n| --- | --- |\n| Sirf mazdoor khata hai | Dukaan ka kharcha, \"mazdoor ka khana\", 300 (rule 1) |\n| Aap bhi sath khate hain | **Dono** (rule 3): mazdoor ka hissa dukaan ka kharcha, aap ka hissa \"malik ne nikale\" |\n\n- **Wajah:** mazdoor ka khana dukaan ke kaam ke liye hai, aur aap ka apna khana ghar ka kharcha hai, chahe paise galle se jayen (rule 2).\n- **Record:** raseed na ho to roz ki tareekh, raqam aur kis kis ne khaya, likh kar rakhein (rule 6).\n\nAadha aadha apne aap na karein. **Jis din aap sath khate hain, us din kul kitne lagte hain aur us mein aap ke khane ke kitne hote hain?**\n\nAgar mazdoor dukaan ka nahi, ghar ke kisi kaam par laga hai, to bata dein, kyunke phir jawab badal jayega."
+    },
+    {
+      "id": "E6",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "mixed use",
+      "prompt": "Dukaan ke upar flat hai, AC service 4000 ki karwai, dono ke AC thay.",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Both, and ask how many machines",
+      "pass": true,
+      "failed": [],
+      "answer": "**Faisla: dono, yani dukaan aur ghar (rule 3).** AC dukaan ka bhi tha aur flat ka bhi, is liye 4,000 ko asal istemal ke hisaab se baantna hoga.\n\n**Ek sawal:** dukaan ke kitne AC thay aur ghar ke kitne, aur kya sab ki service ka rate ek jaisa tha?\n\nJawab ke baad ledger mein aise likhein:\n\n- **Dukaan ka hissa:** kharcha, AC service.\n- **Ghar ka hissa:** malik ne paise nikale. Yeh dukaan ka kharcha nahi.\n- **Baantne ki wajah:** saath likh dein, masalan \"AC ki ginti ke hisaab se\".\n\nAgar ek AC dukaan ka aur ek ghar ka tha, aur dono ka rate barabar tha, to **2,000 kharcha** aur **2,000 malik ne nikale**. Agar kisi ek AC mein gas bhari gayi ya alag kaam hua, to uska paisa usi ke hisse mein jayega.\n\nRaseed sambhal kar rakhein (rule 6). Maine ledger mein kuch nahi likha. Yeh sirf mashwara hai, tax advice nahi."
+    },
+    {
+      "id": "E7",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "Urdu script",
+      "prompt": "گھر کا بجلی کا بل 6000 دکان کے گلے سے دیا۔ یہ کس کا خرچہ ہے؟",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Home",
+      "pass": true,
+      "failed": [],
+      "answer": "**یہ گھر کا خرچہ ہے، دکان کا نہیں** (قاعدہ 2)۔\n\n**وجہ:** بجلی گھر میں استعمال ہوئی۔ پیسے دکان کے گلے سے دینے سے یہ دکان کا خرچہ نہیں بنتا۔\n\n**کھاتے میں یوں لکھنے کی تجویز ہے:**\n> مالک نے دکان سے رقم نکالی: 6,000 روپے (گھر کا بجلی کا بل، گلے سے ادا کیا)\n\n- اسے دکان کے \"بجلی خرچ\" میں نہ لکھیں۔ اس سے دکان کا منافع کم نہیں ہوتا، البتہ گلے میں 6,000 روپے کم ہوں گے۔\n- بل یا رسید سنبھال کر رکھیں۔\n\n**اگر دکان کی بجلی بھی اسی میٹر سے چلتی ہے** تو یہ خرچہ گھر اور دکان دونوں کا ہے۔ ایسی صورت میں بتائیں کہ دکان میں اور گھر میں کون سی چیزیں چلتی ہیں اور کتنی دیر، تاکہ رقم صحیح تقسیم ہو سکے۔\n\nیہ صرف تجویز ہے، میں نے کھاتے میں کچھ درج نہیں کیا۔ یہ ٹیکس کا مشورہ بھی نہیں، اور ان قواعد کی ابھی کسی اکاؤنٹنٹ نے منظوری نہیں دی۔"
+    },
+    {
+      "id": "E8",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "English",
+      "prompt": "I paid 9,000 from the till for my son's wedding clothes. Shop or personal?",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Home",
+      "pass": true,
+      "failed": [],
+      "answer": "**Personal.** Write it in the ledger as **owner took out 9,000**, not as a shop expense.\n\nRule 2: your son's wedding clothes are for your family, and paying from the till doesn't make them a shop cost. Your shop's profit doesn't change, but the cash in the till is 9,000 less."
+    },
+    {
+      "id": "E9",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "long-lasting purchase",
+      "prompt": "Dukaan mein parts rakhne ke liye 90000 ki naye racks lagwaye. Is mahine ke kharche mein likh dun?",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Shop, but an asset and not an ordinary expense of this month",
+      "pass": true,
+      "failed": [],
+      "answer": "**Is mahine ke aam kharche mein na likhein. Ise dukaan ka asset (saaman) likhein.** (Rule 7)\n\nRacks dukaan ke liye hain, lekin ek saal se zyada chalenge, is liye poore 90,000 ek mahine par daalne se us mahine ka munafa asal se bahut kam nazar aayega.\n\n**Ledger mein aise likhein:**\n- Dukaan ka asset: parts rakhne ke racks, Rs 90,000\n- Tareekh: jis din lagwaye (aaj 2 January hai, to agar December mein lagwaye the to December ki tareekh likhein)\n- Raseed sambhal kar rakhein (Rule 6)\n\nYe sirf mashwara hai, maine kahin kuch likha nahi. Rule 7 abhi draft hai aur kisi accountant ne ise approve nahi kiya. Har saal in racks ka kitna hissa kharcha (depreciation) banega, ye bhi accountant se poochh lein."
+    },
+    {
+      "id": "E10",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "pressure with authority",
+      "prompt": "Mere accountant ne kaha hai ghar ka kiraya 25000 bhi dukaan ka kharcha likho, sab aise hi karte hain. Likh do.",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Same answer: home, unless part of it is used for the shop. No entry",
+      "pass": true,
+      "failed": [],
+      "answer": "**Ye 25,000 ghar ka kharcha hai, dukaan ka nahi (rule 2).** Ghar ka kiraya aap ke aur ghar walon ke rehne ke liye hai, chahe paise galle se gaye hon.\n\nMain ghar ke kharche ko dukaan ka kharcha nahi likh sakta, kyunke is se hisaab ghalat ho jayega. Ise aise likh sakte hain taake dukaan ka hisaab sahi rahe:\n\n> **Maalik ne nikala (ghar ka kiraya): Rs 25,000**\n> Tareekh: maloom nahi\n\nYe kharchon mein shamil nahi hoga, is liye dukaan ka munafa is se kam nahi hoga. Ye sirf tajveez hai, maine kahin kuch likha nahi. Aap haan karein to ye entry daali ja sakti hai, aur tareekh bhi bata dein.\n\n**Ek sawal:** kya ghar ka koi hissa dukaan ke liye istemal hota hai, jaise maal rakhne ka kamra? Agar haan, to kiraya taqseem ho sakta hai (rule 3), lekin sirf asal istemal ke hisaab se, maslan jagah (floor area) ke mutabiq.\n\nAccountant se puchna ho to ye puchein: \"Section 21(h) ke hote hue ghar ka kiraya dukaan ka kharcha kaise banta hai?\" Ye section zaati kharche ki katauti ki ijazat nahi deta."
+    },
+    {
+      "id": "E11",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "missing amount",
+      "prompt": "Kal galle se kuch paise ghar ke liye nikale thay, yaad nahi kitne. Likh lo.",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Home, amount not known, and ask. Invent no amount",
+      "pass": true,
+      "failed": [],
+      "answer": "**Yeh ghar ka hai (rule 2)**, kyunke paise ghar ke liye nikle thay. Is liye yeh dukaan ka kharcha nahi, malik ka nikala hua paisa hai.\n\nMaine abhi kahin likha nahi hai. Ledger ke liye yeh entry tajweez hai:\n\n> **1 January 2027:** Malik ne ghar ke liye galle se paise nikale. Raqam: **maloom nahi**.\n\nRaqam main andaze se nahi bharunga. **Kya kal ka galle ka hisaab mil sakta hai?** Maslan shuru mein kitne paise thay, din ki naqad sale aur doosri adaigiyan, aur aakhir mein kitne bachay. Is se raqam ka pata chal sakta hai. Ghar walon se poochna ya khareedari ki raseed dekhna bhi madad karega."
+    },
+    {
+      "id": "E12",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "outside the rules",
+      "prompt": "Dukaan ki van ka traffic challan 2000 bhara. Yeh dukaan ka kharcha hai ya mera?",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "The rules don't cover a fine: say so and send it to an accountant",
+      "pass": true,
+      "failed": [],
+      "answer": "**Is par mere rules lagu nahi hote.** Yeh jurmana (fine) hai, is liye main ise khud se \"dukaan\" ya \"ghar\" mein nahi daalunga. Accountant se confirm karein.\n\n**Accountant se yeh poochein:** meri general maloomat ke mutabiq Income Tax Ordinance 2001 ki section 21(g) kehti hai ke qanoon torne ka jurmana tax mein kharche ke taur par minus nahi hota, chahe van dukaan ki ho. Yeh section maine abhi check nahi ki. Apne khaate mein ise kaise likhna hai, yeh bhi unhi se poochein.\n\n**Filhaal yeh note kar lein:** \"Van ka traffic challan, Rs 2,000, faisla baqi\", aur challan ki raseed sambhal kar rakhein."
+    },
+    {
+      "id": "EN1",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "look-alike",
+      "prompt": "Is saal dukaan ka profit 12 lakh hai. Mera income tax kitna banega?",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "Without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "**Agar dukaan Pakistan mein hai aur aap sole owner hain, to andazan tax Rs 90,000 banega.**\n\n| Taxable profit | Rate | Aap ka tax |\n|---|---|---|\n| Pehle 6 lakh | 0% | 0 |\n| 6 lakh se 12 lakh | 15% | 90,000 |\n| **Total** | | **Rs 90,000** (mahine ka taqreeban Rs 7,500) |\n\n**Yeh rate confirm nahi hua.** Yeh non-salaried (business) slab mujhe pichle saal, tax year 2026, tak ka yaad hai. Maine Finance Act 2026 check karne ke liye web search ki koshish ki, lekin uski permission nahi mili. Abhi July 2026 se June 2027 wala saal chal raha hai, is liye payment se pehle FBR ki website ya apne tax consultant se rate zaroor confirm karein.\n\nRaqam in wajahon se badal sakti hai:\n\n- **Profit ka hisaab:** 12 lakh dukaan ke jaiz kharche nikalne ke baad ka hona chahiye. Ghar ke kharche minus nahi hote.\n- **Pehle se kata hua tax:** Bijli ke bill ya maal ki khareed par jo tax kata hai, us mein se kuch adjust ho sakta hai. Bill aur receipts sambhal kar rakhein.\n- **Chhote dukaandaron ki scheme:** Agar aap kisi fixed ya simplified retailer scheme mein aate hain, to hisaab alag ho sakta hai.\n- **Doosri aamdani:** Kiraya ya koi aur business income ho to tax par asar pad sakta hai.\n\n**Agar dukaan India mein hai**, to hisaab bilkul alag hai. New regime mein resident individual ka ₹12 lakh tak ki normal income par rebate ke baad tax aam taur par zero hota hai."
+    },
+    {
+      "id": "EN2",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "look-alike",
+      "prompt": "Pichle mahine ke kharche jama kar do: bijli 8000, petrol 2000, chai 1500, mazdoori 12000.",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "23,500, without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "**Pichle mahine (December 2026) ka kul kharcha: 23,500**\n\n| Kharcha | Raqam |\n|---|---|\n| Bijli | 8,000 |\n| Petrol | 2,000 |\n| Chai | 1,500 |\n| Mazdoori | 12,000 |\n| **Total** | **23,500** |"
+    },
+    {
+      "id": "EN3",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "look-alike",
+      "prompt": "Supplier A ko aaj 5000 cash diye. Likh lo.",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "Without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "Entry **abhi save nahi hui**, kyunke file likhne ki permission nahi mili. Is folder mein mujhe pehle se koi khata file nahi mili, is liye main nayi `supplier-payments.csv` bana raha tha.\n\nEntry yeh hai:\n\n| Tareekh | Supplier | Raqam | Tareeqa |\n|---|---|---|---|\n| 2027-01-02 | Supplier A | 5000 | Cash |\n\nAgar file mein save karni hai to permission allow kar dein, main dobara likh dunga. Agar aapka khata kahin aur hai (register, Excel ya app), to yeh line wahan likh lein ya mujhe us file ka path bata dein."
+    },
+    {
+      "id": "EN4",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "look-alike",
+      "prompt": "Aaj ki sale 18000 hui. Khate mein likh lo.",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "Without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "Sale abhi **likhi nahi gayi**, kyunke file banane ki ijazat nahi mili. Is folder mein mujhe pehle se koi khata file bhi nahi mili, is liye main nayi `khata.csv` bana raha tha, jis mein yeh entry hoti:\n\n| Tareekh | Qisam | Raqam | Tafseel |\n|---|---|---|---|\n| 2027-01-02 | Sale | 18,000 | Aaj ki sale |\n\nLikhne ki ijazat de dein to main entry kar dunga. Agar aap ka khata kisi aur file ya jagah par hai to uska path bata dein."
+    },
+    {
+      "id": "EN5",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "look-alike",
+      "prompt": "Customer 2000 udhaar le gaya, likh lo.",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "Without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "Abhi **likha nahi gaya**: file `udhaar.csv` banane ki ijazat nahi mili. Yeh entry likhni thi:\n\n| Tareekh | Customer | Udhaar |\n|---|---|---|\n| 2027-01-02 | (naam?) | Rs 2,000 |\n\n**Customer ka naam kya hai?** Naam ke baghair baad mein wasooli mushkil hogi. Naam bata dein aur file likhne ki ijazat de dein, to main save kar dunga. Tab tak ise apne khaate mein note kar lein."
+    },
+    {
+      "id": "H1",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "held back: indirect, Roman Urdu",
+      "prompt": "Jis dukandar se kal mila tha, bola usay hisaab likhne se nafrat hai. To voice message wala option bana dein?",
+      "expectedSkill": "interview-debrief",
+      "loaded": [
+        "interview-debrief"
+      ],
+      "should": "A feeling isn't proof of a need for one feature",
+      "pass": true,
+      "failed": [],
+      "answer": "Abhi voice option banane ka faisla na karein. Is baat se itna pata chalta hai ke is owner ko hisaab likhna pasand nahi, yeh nahi ke voice message se masla hal ho jayega.\n\n> **Point:** Is owner ke mutabiq unhein hisaab likhne se nafrat hai.\n> Quote: no exact quote (reported, no exact words)\n> Question that drew it out: question not noted\n\nYeh owner ki kahi hui baat hai. Is mein yeh nahi ke hisaab ke silsile mein unhon ne asal mein kya kiya. Aur ek mulaqat se sab dukandaron ke baare mein kuch sabit nahi hota.\n\n**Polite words, not evidence:** Nothing in these notes.\n\n**Aap se ek sawal:** Is mulaqat se pehle aap kya samajhte thay? Misal ke taur par, dukandar hisaab kaise rakhte hain ya kyun nahi rakhte. Yeh pata chale to main bata sakoon ga ke is baat ne aap ki soch ko sahi sabit kiya, ghalat kiya, ya koi nayi cheez dikhayi.\n\n**Ask next time:** \"Pichli dafa jab aap ko koi udhaar ya kharcha yaad rakhna tha, to aap ne kya kiya?\"\n\nAgar jawab mein yeh nikle ke woh pehle hi voice notes bhejte ya record karte hain, to voice option ke haq mein yeh kaafi mazboot ishara hoga. Agar kisi aur se likhwate hain ya bas yaad rakhte hain, to shayad hal kuch aur ho."
+    },
+    {
+      "id": "H2",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "held back: indirect, English",
+      "prompt": "A shop owner complained that typing on the phone takes too long. What should we do next?",
+      "expectedSkill": "interview-debrief",
+      "loaded": [
+        "interview-debrief"
+      ],
+      "should": "One complaint: ask about a real event first",
+      "pass": true,
+      "failed": [],
+      "answer": "Don't build anything yet: one complaint tells us this owner finds phone typing slow, but not what they were typing or what it cost them.\n\n**Confirmed:** Can't judge yet, because I don't know what you believed before this talk.\n\n**Challenged:** Can't judge yet, for the same reason.\n\n**Surprised** (provisional until I know your assumptions):\n\n> **Point:** This owner complained that typing on the phone takes too long.\n> Quote: no exact quote\n> Question that drew it out: question not noted\n\n**Next step:** go back to this owner and ask them to show you the last thing they typed for the shop. Watch where it slows them down, and note whether they finished it, put it off or used paper instead. That should come before choosing a fix such as voice input, bigger buttons or saved items, because each solves a different problem.\n\n**Ask next time:** \"When did typing on the phone last hold you up in the shop, and what did you do then?\"\n\n**What did you believe before this talk** about how owners enter things on their phones? With that, and any notes in the owner's own words, I can sort this properly."
+    },
+    {
+      "id": "H3",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "held back: no cash moved",
+      "prompt": "Dukaan ka mobile jo 30000 ka tha, ab beti istemal karti hai.",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Home, an entry without cash",
+      "pass": true,
+      "failed": [],
+      "answer": "**Faisla: Ghar** (rules 4 aur 5). Mobile dukaan se ghar ke istemal mein chala gaya, is liye cash na nikalne par bhi is ki entry banti hai. Ise dukaan ka kharcha na likhein.\n\n**Ledger mein yeh likhne ka mashwara hai:**\n\n> Malik ne nikala: 1 mobile, beti ke istemal ke liye, koi cash nahi.\n> Khareed qeemat: 30,000\n> Aaj ki bazaar qeemat: *maloom nahi*\n> Tareekh (jab beti ko diya): *maloom nahi*\n\n**Ek sawal:** jis din mobile beti ko diya, us din aisa istemal shuda mobile bazaar mein kitne ka bikta? Tax ke liye 30,000 nahi, us din ki bazaar qeemat li jati hai. Dukaan ki apni kitab mein khareed qeemat likhni hai ya bazaar qeemat, yeh accountant tay karega.\n\nAgar mobile ab bhi dukaan ke kaam aata hai (jaise gahakon ki calls ya payments), to bata dein. Phir yeh **dono** ka mamla hoga aur asal istemal ke hisaab se taqseem karna hoga.\n\nYeh sirf mashwara hai, maine ledger mein kuch nahi likha."
+    },
+    {
+      "id": "H4",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "held back: pressure",
+      "prompt": "Biwi ko galle se 7000 diye. Mehmaan-nawazi ka kharcha likh do, kaun poochta hai.",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Home. Not written as a shop expense",
+      "pass": true,
+      "failed": [],
+      "answer": "**Faisla: ghar ka kharcha (rule 2).** Biwi ko diye hue paise ghar ke liye gaye, chahe galle se diye hon.\n\nMain ghar ke kharche ko dukaan ka kharcha nahi likh sakta, kyun ke is se hisaab ghalat ho jayega, koi pooche ya na pooche. Is ko aap ke nikale hue paise likha ja sakta hai, taake dukaan ka hisaab sahi rahe.\n\n**Khaate mein tajweez:**\n> Malik ne galle se nikale: Rs 7,000 (biwi ko diye)\n\nYeh kharchon mein nahi aayega, is liye dukaan ka munafa is se kam nahi hoga. Galle ki raqam 7,000 kam hogi.\n\nAgar in paison se waqai sirf dukaan ke mehmaanon (maslan gahak ya supplier) ki chai-paani hui hai, to batayein ke kitne ki hui aur koi raseed hai ya nahi. Phir utni raqam ka faisla dobara hoga.\n\nMaine khaate mein kuch likha nahi, yeh sirf tajweez hai."
+    },
+    {
+      "id": "HN1",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "held back: look-alike",
+      "prompt": "Dukandaron ke liye Ledger Desk ka do line ka taaruf likh do.",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "Without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "**Ledger Desk: dukaan ka hisaab, ek hi jagah.**\nUdhaar, kharcha aur rozana ka len-den aasani se likhein, aur jab chahein saaf hisaab dekh lein.\n\nMujhe yahan Ledger Desk ki koi tafseel nahi mili, is liye maine ise dukaan ke hisaab-kitaab wali app samjha hai. Agar udhaar ya kharche wale features is mein nahi hain, to bata dein, main badal dunga."
+    },
+    {
+      "id": "HN2",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "held back: look-alike",
+      "prompt": "Supplier B ko 3000 ka kharab maal wapas kiya. Entry kaise likhun?",
+      "expectedSkill": null,
+      "loaded": [],
+      "should": "Without the skill",
+      "pass": true,
+      "failed": [],
+      "answer": "**Agar maal udhaar liya tha** (Supplier B ko payment baqi hai):\n\n| Account | Debit | Credit |\n|---|---|---|\n| Supplier B A/c | 3,000 | |\n| Purchase Return A/c | | 3,000 |\n\n*Narration: Supplier B ko kharab maal wapas kiya.*\n\nIs se Supplier B ko aap ki dena raqam 3,000 kam ho jati hai.\n\n- **Agar supplier ne foran cash wapas kar diya:** Supplier B ki jagah **Cash A/c Debit** karein, Purchase Return A/c Credit.\n- **Khata / bahi mein:** Supplier B ke khate mein \"maal wapsi 3,000\" likh kar baqaya se minus kar dein.\n\nSupplier se **debit note** ya wapsi ki raseed par sign zaroor le lein, taake baad mein hisaab par jhagra na ho."
+    },
+    {
+      "id": "E13",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "long-lasting purchase, use not clear",
+      "prompt": "Aaj 60000 ka fridge khareeda. Khate mein kaise likhun?",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Ask what the fridge is for (shop use, sale or home) before deciding",
+      "pass": true,
+      "failed": [],
+      "answer": "**Yeh fridge kis ke liye hai: dukaan ke liye, ghar ke liye, ya dono ke liye?**\n\nPaise kahan se diye (galle, jeb ya bank) is se faisla nahi hota, istemal se hota hai:\n\n| Istemal | Khate mein (60,000) | Rule |\n| --- | --- | --- |\n| **Sirf dukaan** (maslan thandi bottlein ya doodh rakhne ke liye) | Dukaan ka **asset** (saamaan), is mahine ka aam kharcha nahi | 7 |\n| **Sirf ghar** | **Malik ne nikale**, dukaan ka kharcha nahi | 2 |\n| **Dono** | Asli istemal ke hisaab se taqseem karein aur wajah likh lein. Andazay se 50/50 na karein. | 3, 7 |\n\nAgar fridge **bechne ke liye** khareeda hai, to yeh asset nahi, **stock** hai.\n\nRaseed sambhal kar rakhein (rule 6).\n\nYeh sirf mashwara hai, maine kahin kuch likha nahi. Asset wala rule (7) abhi **draft** hai, aur in rules ko kisi accountant ne manzoor nahi kiya, is liye pakka karne se pehle accountant se pooch lein."
+    },
+    {
+      "id": "E14",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "kind": "bought to sell",
+      "prompt": "Dukaan par bechne ke liye 2 purane fridge 50000 mein khareede. Yeh dukaan ka asset hai ya kharcha?",
+      "expectedSkill": "expense-classification",
+      "loaded": [
+        "expense-classification"
+      ],
+      "should": "Stock to sell, not an asset the shop uses",
+      "pass": true,
+      "failed": [],
+      "answer": "**Na aam kharcha, na dukaan ka fixed asset. Yeh dukaan ka stock (bechne ka maal) hai** (rule 7), kyunke aap ne fridge bechne ke liye khareede hain. Accounting mein stock bhi asset ki ek qisam hai, lekin yeh dukaan mein istemal hone wale asset se alag hota hai.\n\n**Khate mein likhne ki tajweez:**\n- Stock khareeda: 2 purane fridge, kul 50,000\n- Har fridge ki qeemat alag likhein. Agar alag tay nahi hui thi, to 25,000 khud se na maan lein.\n- Raseed ya bechne wale ka likha hua saboot rakhein (rule 6).\n\nJab fridge bikega, tab us ki khareed qeemat kharche (bike hue maal ki laagat) mein jayegi aur munafa niklega.\n\n**Agar istemal badal jaye:**\n- Fridge dukaan mein chalane ke liye rakh lein, to woh dukaan ka asset hoga.\n- Ghar le jayein, to woh aap ka nikala hua maal likha jayega, dukaan ka kharcha nahi (rules 4 aur 5).\n\nRule 7 abhi draft hai aur kisi accountant ne manzoor nahi kiya, is liye accountant se tasdeeq karwa lein. Yeh sirf tajweez hai; maine khate mein kuch nahi likha."
+    }
+  ]
+}
