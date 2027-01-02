@@ -30,11 +30,12 @@ What comes out: `answer` (`"record"`, `"ask"` or `"refuse"`) and `reason`, one s
 6. **Refuse** an amount of zero, a negative amount, or a date in the future. None of these can be a completed payment.
 7. If one rule says refuse and another says ask, **refuse** wins. If no rule says refuse or ask, the answer is record.
 
-I added rules 8 to 10 after the first review of the code:
+I added rules 8 to 10 after the first review of the code, and rule 11 after the second:
 
 8. Ignore capital letters and extra spaces in a supplier's name: `supplier a` and `Supplier A ` are both `Supplier A`.
 9. **Refuse** wrong data, and say what is wrong so that the owner can correct it: an empty name, an amount that isn't a whole number, or a date that isn't a real date written like `2027-01-02`.
 10. If the supplier, the amount and the date are the same but both payments have a reference and the two are different, they are two payments. **Record** it, if no other rule gives a warning.
+11. Ignore spaces at the start and the end of a reference: `101` and `101 ` are the same. Don't change anything inside it.
 
 ## Cases
 
@@ -60,7 +61,7 @@ My cases, translated into English by Claude. All data is made up. For every case
 
 Cases 11 to 15 come from my decisions on the five gaps. Claude put them into numbers.
 
-Cases 16 to 24 come from the review. I decided the rules, and Claude put them into numbers.
+Cases 16 to 25 come from the reviews. I decided the rules, and Claude put them into numbers.
 
 | # | In the ledger | New payment | Answer |
 | --- | --- | --- | --- |
@@ -73,6 +74,7 @@ Cases 16 to 24 come from the review. I decided the rules, and Claude put them in
 | 22 | Supplier B: 4,000, 5,000 and 6,000. Supplier C: 85,000. Owed to B: 30,000 | Supplier B, 20,000 | **ask**: another supplier's payment must not change the average |
 | 23 | Supplier A, 5,000, 1 Jan, no reference | Supplier A, 5,000, 1 Jan, ref 101 | **ask** |
 | 24 | the same as case 1 | case 1, but the supplier is Supplier B | **record** |
+| 25 | the same as case 1 | case 1, but the reference is `101 ` (a space at the end) | **refuse** |
 
 "Average payment 5,000" means at least three past payments with that average. Where a case doesn't say what is owed, it is enough to cover the payment.
 

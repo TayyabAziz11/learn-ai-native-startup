@@ -42,3 +42,7 @@ Claude fixed nothing before I decided.
 - I can now explain lines 52 to 65. Supplier B's average of 4,000, 5,000 and 6,000 is 5,000. If Supplier C's 85,000 is mixed in, it becomes 25,000, and a payment of 20,000 changes from ask to record.
 
 Still open: what counts as a "normal" past payment in rule 3, because one very large payment lifts the average.
+
+## After the fixes
+
+Claude fixed the code for rules 8 to 10. Then it found one more gap of the same kind as mine: reference `101 ` (a space at the end) didn't match `101`, so a duplicate was recorded. I decided to ignore spaces at the start and the end of a reference, and to change nothing inside it (rule 11, case 25). All 25 tests pass.

@@ -488,3 +488,27 @@ test("case 24: record a payment belonging to a different supplier", () => {
 
   expect(result.answer).toBe("record");
 });
+
+test("case 25: refuse a duplicate reference with trailing spaces", () => {
+  const result = checkPayment({
+    payment: {
+      supplier: "Supplier A",
+      amount: 5_000,
+      date: "2027-01-01",
+      reference: "101 ",
+    },
+    pastPayments: [
+      {
+        supplier: "Supplier A",
+        amount: 5_000,
+        date: "2027-01-01",
+        reference: "101",
+      },
+    ],
+    owed: 25_000,
+    today: "2027-01-02",
+    newSupplierLimit: 10_000,
+  });
+
+  expect(result.answer).toBe("refuse");
+});

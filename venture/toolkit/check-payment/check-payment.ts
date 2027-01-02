@@ -20,38 +20,61 @@ export type Result = { answer: "record" | "ask" | "refuse"; reason: string };
 const MIN_PAST_PAYMENTS = 3;
 const LARGE_TIMES_AVERAGE = 2;
 
+// Rule 8: capital letters and extra spaces don't matter in a name.
+function cleanName(name: string): string {
+  return name.trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+// Rule 11: spaces around a reference don't matter. An empty reference counts as missing.
+function cleanReference(reference?: string): string | undefined {
+  return reference?.trim() || undefined;
+}
+
+// Rule 9: a real date written like "2027-01-02". 30 February is not a real date.
+function isRealDate(text: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
+  const date = new Date(`${text}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(text);
+}
+
+// Rules 6 and 9: says what is wrong with a payment, or undefined if nothing is.
+function findProblem(payment: Payment, today: string): string | undefined {
+  if (cleanName(payment.supplier) === "") return "The supplier's name is missing.";
+  if (!Number.isInteger(payment.amount)) return "The amount must be a whole number of rupees.";
+  if (payment.amount <= 0) return "The amount must be more than zero.";
+  if (!isRealDate(payment.date)) return "The date must be a real date, written like 2027-01-02.";
+  // Dates in this form compare correctly as text.
+  if (payment.date > today) return "The date is in the future.";
+  return undefined;
+}
+
 export function checkPayment(input: Input): Result {
   const { payment, pastPayments, owed, today, newSupplierLimit } = input;
 
-  // Rule 6. Dates like "2027-01-02" compare correctly as text.
-  if (payment.amount <= 0) {
-    return { answer: "refuse", reason: "The amount must be more than zero." };
-  }
-  if (payment.date > today) {
-    return { answer: "refuse", reason: "The date is in the future." };
-  }
+  const problem = findProblem(payment, today);
+  if (problem) return { answer: "refuse", reason: problem };
 
-  const samePayments = pastPayments.filter(
-    (past) =>
-      past.supplier === payment.supplier &&
-      past.amount === payment.amount &&
-      past.date === payment.date,
+  const supplier = cleanName(payment.supplier);
+  const supplierPayments = pastPayments.filter((past) => cleanName(past.supplier) === supplier);
+
+  const samePayments = supplierPayments.filter(
+    (past) => past.amount === payment.amount && past.date === payment.date,
   );
 
+  const reference = cleanReference(payment.reference);
+
   // Rule 1. All the refusals come before any "ask", so refuse wins (rule 7).
-  if (payment.reference && samePayments.some((past) => past.reference === payment.reference)) {
+  if (reference && samePayments.some((past) => cleanReference(past.reference) === reference)) {
     return { answer: "refuse", reason: "This payment is already in the ledger." };
   }
 
-  // Rule 2
-  if (samePayments.some((past) => !past.reference || !payment.reference)) {
+  // Rule 2. Two different references are two payments (rule 10), so they pass.
+  if (samePayments.some((past) => !cleanReference(past.reference) || !reference)) {
     return { answer: "ask", reason: "This may be a duplicate: a reference is missing." };
   }
 
-  // Rule 3. A past payment is valid if rule 6 would not refuse it.
-  const validPast = pastPayments.filter(
-    (past) => past.supplier === payment.supplier && past.amount > 0 && past.date <= today,
-  );
+  // Rule 3. A past payment is valid if rules 6 and 9 find no problem with it.
+  const validPast = supplierPayments.filter((past) => !findProblem(past, today));
   if (validPast.length < MIN_PAST_PAYMENTS) {
     if (payment.amount >= newSupplierLimit) {
       return { answer: "ask", reason: "There are few past payments, and this one reaches the owner's limit." };
