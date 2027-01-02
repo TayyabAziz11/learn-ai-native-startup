@@ -1,0 +1,80 @@
+[
+  {
+    "id": "id-1798869352481",
+    "object": "chat.completion",
+    "created": 1798869352,
+    "model": "@cf/google/gemma-4-26b-a4b-it",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "refusal": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-ac1addc7c0c6f60e",
+              "type": "function",
+              "function": {
+                "name": "lookupSupplierLedger",
+                "arguments": "{\"newPayment\": 5000, \"supplier\": \"Supplier A\"}"
+              }
+            }
+          ],
+          "reasoning": "The user is asking about the remaining balance for \"Supplier A\" after a payment of 5,000 rupees.\nI need to use the `lookupSupplierLedger` tool to find the current balance for \"Supplier A\" given a new payment of 5,000.\n\nParameters:\n- supplier: \"Supplier A\"\n- newPayment: 5000\n\nAfter getting the result from the tool, I must answer in the owner's language (Hindi/Hinglish) in one or two short sentences."
+        },
+        "logprobs": null,
+        "finish_reason": "tool_calls",
+        "stop_reason": 50,
+        "token_ids": null,
+        "routed_experts": null,
+        "weight_versions": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 217,
+      "completion_tokens": 142,
+      "total_tokens": 359,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 5.845454692840576
+    }
+  },
+  {
+    "id": "id-1798869353826",
+    "object": "chat.completion",
+    "created": 1798869353,
+    "model": "@cf/google/gemma-4-26b-a4b-it",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Supplier A ko ab 25,000 rupay dene baqi hain.",
+          "refusal": null,
+          "audio": null,
+          "function_call": null,
+          "reasoning": "The tool returned a JSON object.\nThe `owedNow` field is 25000.\nThe user asked in Hindi/Hinglish: \"Supplier A ko aaj 5,000 rupay diye. Ab kitna baqi hai?\" (Gave 5,000 rupees to Supplier A today. How much is left?)\nI need to answer in one or two short sentences in the owner's language (Hinglish/Hindi).\nThe answer is 25,000 rupees."
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "stop_reason": 106,
+        "token_ids": null,
+        "routed_experts": null,
+        "weight_versions": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 310,
+      "completion_tokens": 135,
+      "total_tokens": 445,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 6.5
+    }
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "ranAt": "2027-01-02T05:55:54.320Z",
+  "task": "Supplier A ko aaj 5,000 rupay diye. Ab kitna baqi hai?",
+  "stopReason": "answered",
+  "answer": "Supplier A ko ab 25,000 rupay dene baqi hain.",
+  "totalCostUsd": 0.00013580000000000002,
+  "calls": [
+    {
+      "turn": 1,
+      "finishReason": "tool_calls",
+      "toolsAskedFor": [
+        {
+          "name": "lookupSupplierLedger",
+          "input": "{\"newPayment\": 5000, \"supplier\": \"Supplier A\"}"
+        }
+      ],
+      "inputTokens": 217,
+      "outputTokens": 142,
+      "costUsd": 0.00006430000000000002,
+      "ms": 1906
+    },
+    {
+      "turn": 2,
+      "finishReason": "stop",
+      "toolsAskedFor": [],
+      "inputTokens": 310,
+      "outputTokens": 135,
+      "costUsd": 0.0000715,
+      "ms": 1337
+    }
+  ]
+}
