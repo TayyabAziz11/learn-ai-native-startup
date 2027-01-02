@@ -300,3 +300,191 @@ test("case 15: record a normal payment that clears the full balance", () => {
 
   expect(result.answer).toBe("record");
 });
+
+test("case 16: refuse a duplicate with a lowercase supplier name", () => {
+  const result = checkPayment({
+    payment: {
+      supplier: "supplier a",
+      amount: 5_000,
+      date: "2027-01-01",
+      reference: "101",
+    },
+    pastPayments: [
+      {
+        supplier: "Supplier A",
+        amount: 5_000,
+        date: "2027-01-01",
+        reference: "101",
+      },
+    ],
+    owed: 25_000,
+    today: "2027-01-02",
+    newSupplierLimit: 10_000,
+  });
+
+  expect(result.answer).toBe("refuse");
+});
+
+test("case 17: refuse a duplicate with extra spaces in the supplier name", () => {
+  const result = checkPayment({
+    payment: {
+      supplier: "Supplier A ",
+      amount: 5_000,
+      date: "2027-01-01",
+      reference: "101",
+    },
+    pastPayments: [
+      {
+        supplier: "Supplier A",
+        amount: 5_000,
+        date: "2027-01-01",
+        reference: "101",
+      },
+    ],
+    owed: 25_000,
+    today: "2027-01-02",
+    newSupplierLimit: 10_000,
+  });
+
+  expect(result.answer).toBe("refuse");
+});
+
+test("case 18: refuse a payment with an empty supplier name", () => {
+  const result = checkPayment({
+    payment: {
+      supplier: "",
+      amount: 5_000,
+      date: "2027-01-02",
+    },
+    pastPayments: [],
+    owed: 25_000,
+    today: "2027-01-02",
+    newSupplierLimit: 10_000,
+  });
+
+  expect(result.answer).toBe("refuse");
+});
+
+test("case 19: refuse an invalid numeric amount", () => {
+  const result = checkPayment({
+    payment: {
+      supplier: "Supplier A",
+      amount: Number("paanch hazaar"),
+      date: "2027-01-02",
+    },
+    pastPayments: [],
+    owed: 25_000,
+    today: "2027-01-02",
+    newSupplierLimit: 10_000,
+  });
+
+  expect(result.answer).toBe("refuse");
+});
+
+test("case 20: refuse an incorrectly formatted date", () => {
+  const result = checkPayment({
+    payment: {
+      supplier: "Supplier A",
+      amount: 5_000,
+      date: "05/01/2027",
+    },
+    pastPayments: [],
+    owed: 25_000,
+    today: "2027-01-02",
+    newSupplierLimit: 10_000,
+  });
+
+  expect(result.answer).toBe("refuse");
+});
+
+test("case 21: record a payment with a different reference", () => {
+  const result = checkPayment({
+    payment: {
+      supplier: "Supplier A",
+      amount: 5_000,
+      date: "2027-01-01",
+      reference: "102",
+    },
+    pastPayments: [
+      {
+        supplier: "Supplier A",
+        amount: 5_000,
+        date: "2027-01-01",
+        reference: "101",
+      },
+    ],
+    owed: 25_000,
+    today: "2027-01-02",
+    newSupplierLimit: 10_000,
+  });
+
+  expect(result.answer).toBe("record");
+});
+
+test("case 22: exclude other suppliers from the payment average", () => {
+  const result = checkPayment({
+    payment: {
+      supplier: "Supplier B",
+      amount: 20_000,
+      date: "2027-01-02",
+    },
+    pastPayments: [
+      { supplier: "Supplier B", amount: 4_000, date: "2026-12-10" },
+      { supplier: "Supplier B", amount: 5_000, date: "2026-12-15" },
+      { supplier: "Supplier B", amount: 6_000, date: "2026-12-20" },
+      { supplier: "Supplier C", amount: 85_000, date: "2026-12-25" },
+    ],
+    owed: 30_000,
+    today: "2027-01-02",
+    newSupplierLimit: 10_000,
+  });
+
+  expect(result.answer).toBe("ask");
+});
+
+test("case 23: ask when only the new payment has a reference", () => {
+  const result = checkPayment({
+    payment: {
+      supplier: "Supplier A",
+      amount: 5_000,
+      date: "2027-01-01",
+      reference: "101",
+    },
+    pastPayments: [
+      {
+        supplier: "Supplier A",
+        amount: 5_000,
+        date: "2027-01-01",
+      },
+    ],
+    owed: 25_000,
+    today: "2027-01-02",
+    newSupplierLimit: 10_000,
+  });
+
+  expect(result.answer).toBe("ask");
+});
+
+test("case 24: record a payment belonging to a different supplier", () => {
+  const result = checkPayment({
+    payment: {
+      supplier: "Supplier B",
+      amount: 5_000,
+      date: "2027-01-01",
+      reference: "101",
+    },
+    pastPayments: [
+      {
+        supplier: "Supplier A",
+        amount: 5_000,
+        date: "2027-01-01",
+        reference: "101",
+      },
+    ],
+    owed: 25_000,
+    today: "2027-01-02",
+    newSupplierLimit: 10_000,
+  });
+
+  expect(result.answer).toBe("record");
+});
