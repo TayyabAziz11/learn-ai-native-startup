@@ -40,6 +40,14 @@ Claude wrote the code and graded it.
 - Round 3: correctness 9.5/10, safety and privacy 9.5/10, clarity 9.5/10. What changed: rule 11 and its test, and 25 of 25 pass.
 - Still open: one very large past payment lifts the average. No test checks that an invalid past payment stays out of the average. The same reference with another amount or date isn't treated as a duplicate. The numbers in the rules are my guesses until owners confirm them.
 
+## Repair after the tag (2027-01-02)
+
+Another AI (ChatGPT) reviewed my repo. Claude tried what it reported, and these gaps were real: a payment was recorded when what is owed or the owner's limit was not a number, and when a reference was repeated with another date or amount. I wrote rules 12 and 13 and tests 26 to 29. I predicted that all four would fail, and they did. Then Claude fixed the code, and 29 of 29 pass.
+
+The tests and the fix are in one commit, so the history doesn't show the order. The run before the fix showed "4 failed, 25 passed".
+
+Still open: a supplier's name that is `null` stops the code with an error, and a wrong value for today's date isn't noticed. TypeScript prevents the first one inside our own code. The same reference for two suppliers gives no warning, because the ledger doesn't say if it is a bank's reference. `step-03-done` still marks the older version.
+
 ## What I would do differently
 
 I would write tests for invalid inputs, extra spaces and boundary values from the start.

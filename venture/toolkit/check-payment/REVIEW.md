@@ -46,3 +46,7 @@ Still open: what counts as a "normal" past payment in rule 3, because one very l
 ## After the fixes
 
 Claude fixed the code for rules 8 to 10. Then it found one more gap of the same kind as mine: reference `101 ` (a space at the end) didn't match `101`, so a duplicate was recorded. I decided to ignore spaces at the start and the end of a reference, and to change nothing inside it (rule 11, case 25). All 25 tests pass.
+
+## After a second AI's review
+
+ChatGPT found two gaps that Claude's review had missed: numbers that are not valid for what is owed and for the limit (rule 13). It also pressed on one that was already listed as open: a repeated reference (rule 12). Tests 26 to 29 cover them, and all 29 tests pass. It also said that impossible dates have no test. The code already refuses 30 February, but there is still no test for it.

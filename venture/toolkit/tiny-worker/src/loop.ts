@@ -21,11 +21,17 @@ export type ModelAnswer = {
 // The loop is given the model as a function, so a test can pass in recorded answers.
 export type CallModel = (messages: Message[]) => Promise<ModelAnswer>;
 
-export type StopReason = "answered" | "turn cap" | "cost cap" | "no usable answer";
+export type StopReason = "answered" | "ledger not checked" | "turn cap" | "cost cap" | "no usable answer";
 type TraceCall = {
   turn: number; finishReason: string; toolsAskedFor: { name: string; input: string }[];
   inputTokens: number; outputTokens: number; costUsd: number; ms: number;
 };
+
+// What the owner sees when the model never looked in the ledger. The model's own answer is held back.
+export const NOT_CHECKED = "Main khata check nahi kar saka, is liye jawab nahi de sakta.";
+const REMINDER =
+  "You answered without looking in the ledger. Use the tool first, then answer. " +
+  "If the ledger doesn't have what the owner asks for, say that you don't know.";
 
 const INSTRUCTIONS =
   "You help a shop owner with a supplier ledger. Use the tool for every balance. " +
@@ -39,6 +45,8 @@ export async function runWorker(task: string, callModel: CallModel) {
   ];
   const calls: TraceCall[] = [];
   let totalCostUsd = 0;
+  let ledgerChecked = false;
+  let reminded = false;
   const finish = (stopReason: StopReason, answer: string | null) => ({ task, stopReason, answer, totalCostUsd, calls });
 
   for (let turn = 1; turn <= MAX_TURNS; turn++) {
@@ -66,20 +74,36 @@ export async function runWorker(task: string, callModel: CallModel) {
     // 3. No tool asked for: this is the answer, unless it is empty or was cut off.
     if (toolCalls.length === 0) {
       const complete = choice.finish_reason === "stop" && choice.message.content;
-      return complete ? finish("answered", choice.message.content) : finish("no usable answer", null);
+      if (!complete) return finish("no usable answer", null);
+      if (ledgerChecked) return finish("answered", choice.message.content);
+      // The model didn't look in the ledger. Remind it once, then hold its answer back.
+      if (reminded) return finish("ledger not checked", NOT_CHECKED);
     }
 
     // 4. Too much spent: stop before another call.
     if (totalCostUsd >= MAX_COST_USD) return finish("cost cap", null);
 
+    if (toolCalls.length === 0) {
+      reminded = true;
+      messages.push({ role: "assistant", content: choice.message.content }, { role: "user", content: REMINDER });
+      continue;
+    }
+
     // 5. Run each tool the model asked for, and add the results to the conversation.
     messages.push({ role: "assistant", content: choice.message.content, tool_calls: toolCalls });
     for (const call of toolCalls) {
-      messages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify(runTool(call)) });
+      const result = runTool(call);
+      if (wasLookedUp(result)) ledgerChecked = true;
+      messages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify(result) });
     }
   }
-  // The model still wanted a tool after the last turn.
+  // Five turns, and still no answer that we can use.
   return finish("turn cap", null);
+}
+
+// The ledger was read if it gave a balance, or if it has no such supplier. A bad tool call reads nothing.
+function wasLookedUp(result: ReturnType<typeof runTool>): boolean {
+  return result.error === undefined || result.error.startsWith("no supplier called");
 }
 
 function runTool(call: ToolCall) {

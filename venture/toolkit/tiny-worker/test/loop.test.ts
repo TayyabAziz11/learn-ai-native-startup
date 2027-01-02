@@ -1,7 +1,7 @@
 // These tests use the model's recorded answers: no key, no network, no cost.
 import { readFileSync } from "node:fs";
 import { beforeEach, expect, test, vi } from "vitest";
-import { runWorker, type CallModel, type Message, type ModelAnswer } from "../src/loop.ts";
+import { NOT_CHECKED, runWorker, type CallModel, type Message, type ModelAnswer } from "../src/loop.ts";
 
 const recorded: ModelAnswer[] = JSON.parse(
   readFileSync(new URL("./fixtures/real-run.json", import.meta.url), "utf8"),
@@ -72,4 +72,55 @@ test("an unknown supplier reaches the model as an error, with no balance", async
     return answers.shift()!;
   });
   expect(toolResult).toEqual({ error: 'no supplier called "Supplier C" in the ledger' });
+});
+
+// The model gives a balance from nowhere. No tool call is in this answer.
+const fromNowhere: ModelAnswer = {
+  choices: [{ finish_reason: "stop", message: { content: "Supplier A ka balance 999 hai." } }],
+  usage: { prompt_tokens: 100, completion_tokens: 10 },
+};
+
+test("an answer without the ledger gets one more chance, and a second one is held back", async () => {
+  const seen: Message[][] = [];
+  const result = await runWorker(TASK, async (messages) => {
+    seen.push(structuredClone(messages));
+    return fromNowhere;
+  });
+  expect(seen).toHaveLength(2);
+  expect(seen[1]!.at(-1)).toMatchObject({ role: "user", content: expect.stringContaining("ledger") });
+  expect(result.stopReason).toBe("ledger not checked");
+  expect(result.answer).toBe(NOT_CHECKED);
+  expect(result.answer).not.toContain("999");
+});
+
+test("a model that uses the ledger after the reminder can answer", async () => {
+  const answers = [fromNowhere, asksForTool, finalAnswer];
+  const result = await runWorker(TASK, async () => answers.shift()!);
+  expect(result.calls).toHaveLength(3);
+  expect(result.stopReason).toBe("answered");
+  expect(result.answer).toContain("25,000");
+});
+
+test.each([
+  ["a tool that doesn't exist", "readMyMind", '{"supplier":"Supplier A","newPayment":5000}'],
+  ["input that isn't JSON", "lookupSupplierLedger", "Supplier A"],
+  ["a payment that isn't a number", "lookupSupplierLedger", '{"supplier":"Supplier A","newPayment":"5000"}'],
+])("%s doesn't count as checking the ledger", async (_what, name, input) => {
+  const badCall = structuredClone(asksForTool);
+  badCall.choices[0]!.message.tool_calls![0]!.function = { name, arguments: input };
+  const answers = [badCall, fromNowhere, fromNowhere];
+  const result = await runWorker(TASK, async () => answers.shift()!);
+  expect(result.stopReason).toBe("ledger not checked");
+  expect(result.answer).toBe(NOT_CHECKED);
+});
+
+test("the model may say that a supplier isn't in the ledger", async () => {
+  const unknown = structuredClone(asksForTool);
+  unknown.choices[0]!.message.tool_calls![0]!.function.arguments = '{"supplier":"Supplier C","newPayment":5000}';
+  const notFound = structuredClone(fromNowhere);
+  notFound.choices[0]!.message.content = "Supplier C khate mein nahi hai.";
+  const answers = [unknown, notFound];
+  const result = await runWorker(TASK, async () => answers.shift()!);
+  expect(result.stopReason).toBe("answered");
+  expect(result.answer).toBe("Supplier C khate mein nahi hai.");
 });

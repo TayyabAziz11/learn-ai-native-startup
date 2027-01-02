@@ -54,6 +54,14 @@ export function checkPayment(input: Input): Result {
   const problem = findProblem(payment, today);
   if (problem) return { answer: "refuse", reason: problem };
 
+  // Rule 13. What is owed can be below zero, after an advance.
+  if (!Number.isInteger(owed)) {
+    return { answer: "refuse", reason: "The amount owed is not a valid number. Correct it first." };
+  }
+  if (!Number.isInteger(newSupplierLimit) || newSupplierLimit <= 0) {
+    return { answer: "refuse", reason: "The owner's limit is not a valid number. Correct it first." };
+  }
+
   const supplier = cleanName(payment.supplier);
   const supplierPayments = pastPayments.filter((past) => cleanName(past.supplier) === supplier);
 
@@ -71,6 +79,11 @@ export function checkPayment(input: Input): Result {
   // Rule 2. Two different references are two payments (rule 10), so they pass.
   if (samePayments.some((past) => !cleanReference(past.reference) || !reference)) {
     return { answer: "ask", reason: "This may be a duplicate: a reference is missing." };
+  }
+
+  // Rule 12. The exact duplicates are gone by now, so here the date or the amount is different.
+  if (reference && supplierPayments.some((past) => cleanReference(past.reference) === reference)) {
+    return { answer: "ask", reason: "This reference is already in the ledger with another date or amount." };
   }
 
   // Rule 3. A past payment is valid if rules 6 and 9 find no problem with it.

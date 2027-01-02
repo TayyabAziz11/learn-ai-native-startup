@@ -37,6 +37,13 @@ I added rules 8 to 10 after the first review of the code, and rule 11 after the 
 10. If the supplier, the amount and the date are the same but both payments have a reference and the two are different, they are two payments. **Record** it, if no other rule gives a warning.
 11. Ignore spaces at the start and the end of a reference: `101` and `101 ` are the same. Don't change anything inside it.
 
+I added rules 12 and 13 after step 4, when a review by another AI found more gaps:
+
+12. **Ask** if the same supplier's reference is already in the ledger with another date or another amount.
+13. **Refuse** if what is owed or the owner's limit is not a valid number, and say which one. The data must be corrected before the payment is recorded. What is owed must be a whole number (it can be below zero after an advance). The limit must be a whole number above zero.
+
+Still open: the same reference for two different suppliers. If it is a bank's reference, we should ask. If it is the supplier's own number, it can repeat. The ledger doesn't say which kind it is, so for now the code doesn't warn (case 24).
+
 ## Cases
 
 My cases, translated into English by Claude. All data is made up. For every case, today is 2 January 2027, and the owner's limit for a new supplier is Rs 10,000. That limit is only for testing: the real one is the owner's to set.
@@ -75,6 +82,15 @@ Cases 16 to 25 come from the reviews. I decided the rules, and Claude put them i
 | 23 | Supplier A, 5,000, 1 Jan, no reference | Supplier A, 5,000, 1 Jan, ref 101 | **ask** |
 | 24 | the same as case 1 | case 1, but the supplier is Supplier B | **record** |
 | 25 | the same as case 1 | case 1, but the reference is `101 ` (a space at the end) | **refuse** |
+
+Cases 26 to 29 come from rules 12 and 13.
+
+| # | In the ledger | New payment | Answer |
+| --- | --- | --- | --- |
+| 26 | the same as case 1 | case 1, but the date is 2 Jan | **ask** |
+| 27 | the same as case 1 | case 1, but the amount is 5,500 | **ask** |
+| 28 | nothing; what is owed is not a number | Supplier A, 5,000, 2 Jan | **refuse**, and the reason says what is owed is wrong |
+| 29 | nothing; the owner's limit is not a number | Supplier A, 5,000, 2 Jan | **refuse**, and the reason says the limit is wrong |
 
 "Average payment 5,000" means at least three past payments with that average. Where a case doesn't say what is owed, it is enough to cover the payment.
 

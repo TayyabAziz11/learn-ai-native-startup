@@ -40,6 +40,14 @@ Claude built the worker and graded it.
 - Round 2: correctness 9.5/10, safety and privacy 9.5/10, clarity 9.5/10. What changed: a missing token count now stops the run with a clear error, and 12 tests pass. Four more questions were tried on the real model, and all four were handled correctly: an unknown supplier, an amount written in words, a supplier's name in small letters, and a question about sales, which the worker can't answer. These four runs were not saved.
 - Still open: nothing in the code checks that the model repeats the tool's number correctly. Five good runs don't prove that it always will. The model's Roman Urdu is sometimes mixed with English. The cost cap is checked after each call, so a run can pass five cents by the cost of one call.
 
+## Repair after the tag (2027-01-02)
+
+Another AI (ChatGPT) reviewed my repo and found a gap that Claude and I had missed: the worker accepted a balance even if the model never looked in the ledger. I decided on the rule: remind the model once, then hold its answer back. Claude wrote the tests first (5 of 6 new ones failed), then the code. Now 18 of 18 pass.
+
+Three questions on the real free model, not saved: a known supplier got the right balance (30,000), an unknown supplier was reported as not in the ledger, and a question about sales got "Main khata check nahi kar saka, is liye jawab nahi de sakta."
+
+Still open: a model that did look can still repeat a number wrongly. The review also said that an answer can pass the cost cap by one call, which these notes already said. `step-02-done` still marks the older version.
+
 ## What I would do differently
 
 I would test more edge cases from the start, above all wrong amounts and unknown suppliers.

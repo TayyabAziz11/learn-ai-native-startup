@@ -512,3 +512,85 @@ test("case 25: refuse a duplicate reference with trailing spaces", () => {
 
   expect(result.answer).toBe("refuse");
 });
+
+test("case 26: ask when same reference has a different date", () => {
+  const result = checkPayment({
+    payment: {
+      supplier: "Supplier A",
+      amount: 5_000,
+      date: "2027-01-02",
+      reference: "101",
+    },
+    pastPayments: [
+      {
+        supplier: "Supplier A",
+        amount: 5_000,
+        date: "2027-01-01",
+        reference: "101",
+      },
+    ],
+    owed: 25_000,
+    today: "2027-01-02",
+    newSupplierLimit: 10_000,
+  });
+
+  expect(result.answer).toBe("ask");
+});
+
+test("case 27: ask when same reference has a different amount", () => {
+  const result = checkPayment({
+    payment: {
+      supplier: "Supplier A",
+      amount: 5_500,
+      date: "2027-01-01",
+      reference: "101",
+    },
+    pastPayments: [
+      {
+        supplier: "Supplier A",
+        amount: 5_000,
+        date: "2027-01-01",
+        reference: "101",
+      },
+    ],
+    owed: 25_000,
+    today: "2027-01-02",
+    newSupplierLimit: 10_000,
+  });
+
+  expect(result.answer).toBe("ask");
+});
+
+test("case 28: refuse a payment when owed is invalid", () => {
+  const result = checkPayment({
+    payment: {
+      supplier: "Supplier A",
+      amount: 5_000,
+      date: "2027-01-02",
+    },
+    pastPayments: [],
+    owed: Number("kharab"),
+    today: "2027-01-02",
+    newSupplierLimit: 10_000,
+  });
+
+  expect(result.answer).toBe("refuse");
+  expect(result.reason).toContain("owed");
+});
+
+test("case 29: refuse a payment when supplier limit is invalid", () => {
+  const result = checkPayment({
+    payment: {
+      supplier: "Supplier A",
+      amount: 5_000,
+      date: "2027-01-02",
+    },
+    pastPayments: [],
+    owed: 25_000,
+    today: "2027-01-02",
+    newSupplierLimit: Number("kharab"),
+  });
+
+  expect(result.answer).toBe("refuse");
+  expect(result.reason).toContain("limit");
+});
